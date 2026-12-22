@@ -1,0 +1,91 @@
+name: Repository checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    name: Documentation and repository checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify required files
+        run: |
+          set -eu
+          required_files="
+          README.md
+          LICENSE
+          CONTRIBUTING.md
+          CODE_OF_CONDUCT.md
+          SECURITY.md
+          ROADMAP.md
+          .gitignore
+          .editorconfig
+          specification/PROTOCOL.md
+          specification/CRYPTOGRAPHY.md
+          specification/PAYLOAD.md
+          specification/SECURITY-CONSIDERATIONS.md
+          specification/OPEN-QUESTIONS.md
+          specification/adr/ADR-001-language-agnostic-protocol.md
+          specification/adr/ADR-002-cryptographic-scheme-evaluation.md
+          specification/adr/ADR-003-payload-format.md
+          specification/adr/ADR-004-monorepo-strategy.md
+          packages/php/README.md
+          packages/javascript/README.md
+          packages/laravel/README.md
+          examples/vanilla-php/README.md
+          examples/vanilla-js/README.md
+          examples/laravel/README.md
+          tests/interoperability/README.md
+          .github/PULL_REQUEST_TEMPLATE.md
+          .github/FUNDING.yml
+          .github/dependabot.yml
+          .github/ISSUE_TEMPLATE/bug_report.md
+          .github/ISSUE_TEMPLATE/feature_request.md
+          .github/ISSUE_TEMPLATE/config.yml
+          "
+          for path in $required_files; do
+            if [ ! -f "$path" ]; then
+              echo "Missing required file: $path"
+              exit 1
+            fi
+          done
+
+      - name: Check Markdown files are non-empty
+        run: |
+          set -eu
+          find . -name '*.md' -not -path './.git/*' | while read -r file; do
+            if [ ! -s "$file" ]; then
+              echo "Empty Markdown file: $file"
+              exit 1
+            fi
+          done
+
+      - name: Check Mermaid fences are balanced
+        run: |
+          set -eu
+          find . -name '*.md' -not -path './.git/*' | while read -r file; do
+            opens=$(grep -c '^```mermaid$' "$file" || true)
+            if [ "$opens" -eq 0 ]; then
+              continue
+            fi
+            fences=$(grep -c '^```' "$file" || true)
+            if [ $((fences % 2)) -ne 0 ]; then
+              echo "Unbalanced Markdown fences in $file"
+              exit 1
+            fi
+          done
+
+      - name: Reject committed private key material
+        run: |
+          set -eu
+          if git grep -I -n -E 'BEGIN (RSA |OPENSSH |EC |ENCRYPTED )?PRIVATE KEY' -- . ':!.git'; then
+            echo "Private key material must not be committed."
+            exit 1
+          fi
