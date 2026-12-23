@@ -1,12 +1,14 @@
 # Cryptography
 
-Status: **PROPOSED**. No cryptographic implementation exists in this repository yet. This document evaluates the candidate design and records its limitations.
+Status: **EXPERIMENTAL**. CQ-01, CQ-02, and CQ-03 are recorded for protocol version `"1"`. This document is not an independent security review, and the design is not production-ready. No cryptographic implementation exists in this repository yet.
 
 Related documents:
 
 - [PROTOCOL.md](PROTOCOL.md)
 - [PAYLOAD.md](PAYLOAD.md)
 - [SECURITY-CONSIDERATIONS.md](SECURITY-CONSIDERATIONS.md)
+- [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md)
+- [adr/ADR-002-cryptographic-scheme-evaluation.md](adr/ADR-002-cryptographic-scheme-evaluation.md)
 
 ## Why established libraries are required
 
@@ -19,13 +21,15 @@ Custom cryptography is rejected because:
 - reviewers cannot rely on a widely analyzed primitive
 - interoperability would depend on unpublished behavior
 
-PHP is expected to use the Sodium extension, which binds libsodium. JavaScript is expected to use libsodium.js. Future languages must use a library that implements the same specified construction, or the protocol version must change.
+PHP 8.3 remains the backend baseline. PHP is expected to use the Sodium extension, which binds libsodium. JavaScript is expected to use libsodium.js. Future languages must use a library that implements the same specified construction, or the protocol version must change.
 
-## Proposed algorithms
+The PHP core must work without Laravel. The JavaScript SDK must work without a frontend framework.
 
-**PROPOSED** candidate for protocol version `"1"`:
+## Algorithms for experimental version `"1"`
 
-| Item | Proposed choice |
+**EXPERIMENTAL** decision for protocol version `"1"` (CQ-01, recorded 2026-12-23):
+
+| Item | Experimental choice |
 | --- | --- |
 | Construction | libsodium sealed boxes |
 | Identifier | `crypto_box_seal` |
@@ -33,6 +37,8 @@ PHP is expected to use the Sodium extension, which binds libsodium. JavaScript i
 | Encryption and integrity | XSalsa20-Poly1305 via `crypto_box` |
 | PHP API | `sodium_crypto_box_seal()` and `sodium_crypto_box_seal_open()` |
 | JavaScript API | `crypto_box_seal()` and `crypto_box_seal_open()` from libsodium.js |
+
+This decision is experimental and not audited. It does not freeze the protocol.
 
 A sealed box has the form:
 
@@ -42,7 +48,9 @@ ephemeral_pk || box(message, recipient_pk, ephemeral_sk, nonce=BLAKE2b(ephemeral
 
 The ciphertext is 48 bytes longer than the plaintext (`crypto_box_SEALBYTES`).
 
-libsodium currently documents that new protocols should use `crypto_kem` with authenticated encryption rather than sealed boxes. That recommendation is one reason this choice remains **PROPOSED**.
+libsodium currently documents that new protocols should use `crypto_kem` with authenticated encryption rather than sealed boxes. Version `"1"` still uses sealed boxes because PHP 8.3 Sodium and libsodium.js both provide that complete recipient-encryption API. PHP 8.3 Sodium does not provide HPKE or `crypto_kem`.
+
+PHP sealed-box decryption takes the combined keypair. libsodium.js sealed-box decryption takes the recipient public key and secret key separately. Interoperability tests must prove that both implementations accept the same raw public-key bytes and the same ciphertext.
 
 ## Public and private key lifecycle
 
@@ -53,13 +61,13 @@ libsodium currently documents that new protocols should use `crypto_kem` with au
 5. Use the private key only for decryption on the backend.
 6. Rotate keys by introducing a new `key_id`, accepting both keys during a limited overlap, then retiring the old private key.
 
-Public keys are 32 bytes before encoding. Private keys used by `crypto_box` are 32-byte secret keys; PHP often stores a 64-byte keypair for `sodium_crypto_box_seal_open()`.
+Public keys are 32 bytes before encoding. Private keys used by `crypto_box` are 32-byte secret keys; PHP `sodium_crypto_box_seal_open()` requires the 64-byte combined keypair.
 
 **OPEN:** key storage format, HSM or KMS integration, and whether public keys are pinned or fingerprinted out of band.
 
 ## Encryption scheme
 
-**PROPOSED** flow:
+**EXPERIMENTAL** flow for version `"1"`:
 
 1. Build the inner envelope described in [PAYLOAD.md](PAYLOAD.md).
 2. Serialize it as UTF-8 JSON.
@@ -84,13 +92,15 @@ PHP's `sodium_crypto_box_seal()` documentation states that the ciphertext is not
 
 ### Associated data and context binding
 
+**EXPERIMENTAL** decision (CQ-02, recorded 2026-12-23): native associated data is not mandatory for version `"1"`.
+
 `crypto_box_seal` has no associated-data parameter. Outer JSON fields are not covered by the Poly1305 tag.
 
-**PROPOSED** mitigation: place `version`, `algorithm`, `key_id`, `field`, `purpose`, timestamps, and `nonce` inside the encrypted envelope so they are integrity-protected after decryption. The backend must compare inner and outer values.
+Version `"1"` therefore requires protocol-layer context binding: place `version`, `algorithm`, `key_id`, `field`, `purpose`, timestamps, and `nonce` inside the encrypted envelope so they are integrity-protected after decryption. The backend must compare inner and outer values, and must reject an unexpected `field` or `purpose` for the receiving endpoint.
 
-This is context binding at the protocol layer. It is not cryptographic AAD. An attacker can still change outer fields; the backend must reject inconsistencies after decryption.
+This binding is mandatory protocol validation. It is not cryptographic AAD. Documentation and implementations must not call it AAD. An attacker can still change outer fields; the backend must reject inconsistencies after decryption. A party who knows the public key can also create a new ciphertext.
 
-**OPEN:** whether native AAD is mandatory. If it is, sealed boxes are insufficient and the protocol should move to a construction such as HPKE Base mode.
+Native associated data would be defense in depth. It is not required for experimental version `"1"`.
 
 ### Replay and substitution
 
@@ -118,6 +128,7 @@ Without additional controls:
 - Inner envelope text is UTF-8 JSON.
 - Implementations must not encrypt language-native strings without first converting to UTF-8 bytes.
 - JavaScript implementations must use `Uint8Array` for keys and ciphertext.
+- libsodium.js Base64 helpers default to a URL-safe unpadded variant. Version `"1"` uses the Base64 encoding specified in [PAYLOAD.md](PAYLOAD.md).
 
 PHP and libsodium.js sealed boxes are compatible when both sides use the same raw public key bytes and the same Base64 variant. Interoperability tests must prove this before release.
 
@@ -143,41 +154,49 @@ PHP and libsodium.js sealed boxes are compatible when both sides use the same ra
 
 ## Cryptographic limitations
 
-- X25519 sealed boxes are not post-quantum secure. Captured ciphertext could be decrypted later if a cryptographically relevant quantum computer can break X25519.
+- X25519 sealed boxes are not post-quantum secure. Captured ciphertext could be decrypted later if a cryptographically relevant quantum computer can break X25519. CQ-04 remains **OPEN**.
 - Sealed boxes do not authenticate the sender.
-- Sealed boxes do not provide AAD.
+- Sealed boxes do not provide native associated data.
+- Version `"1"` does not provide native associated data.
 - Sealed boxes do not prevent replay.
 - Encryption does not hide payload length beyond the fixed 48-byte overhead.
 - Client-side encryption cannot protect plaintext that already exists in a hostile browser.
 - HTTPS is still required to protect public-key distribution and the rest of the request.
 - This design does not make a backend PCI DSS compliant and does not authorize storage of CVV or other sensitive authentication data.
+- This experimental decision is not an independent security review and does not make Secure Fields production-ready.
 
 ## Alternatives considered
 
 ### HPKE Base mode, RFC 9180
 
-HPKE is the preferred alternative if review requires native AAD, a standardized hybrid public-key encryption scheme, or a cleaner versioning story. Base mode is also anonymous.
+**EXPERIMENTAL** decision (CQ-03, recorded 2026-12-23): if sealed boxes later fail review, the replacement candidate is HPKE Base mode. Do not implement HPKE for version `"1"`.
 
-Drawbacks for the initial PHP 8.3 baseline:
+HPKE Base mode is also anonymous. It can provide `info` and native associated data. Base mode does not authenticate the sender.
+
+Drawbacks for the PHP 8.3 baseline:
 
 - HPKE is not part of PHP Sodium
 - PHP 8.6 adds libsodium `crypto_kem`, not HPKE
-- JavaScript would need an HPKE library in addition to, or instead of, libsodium.js sealed boxes
+- libsodium.js does not provide HPKE
+- JavaScript and PHP would need HPKE libraries outside the planned Sodium baseline
 - Interoperability would depend on matching ciphersuite, `info`, and AAD encoding
 
-Status: **OPEN**. Recommended if sealed boxes fail review.
+A later HPKE design would need a new protocol version, a library review, and interoperability tests. CQ-04 would remain open for a classical X25519 HPKE suite.
 
 ### libsodium `crypto_kem` plus AEAD
 
-This matches current libsodium guidance for new recipient-encryption protocols. It can support AAD if the AEAD layer is specified carefully.
+This matches current libsodium guidance for new recipient-encryption protocols. It can support AAD if the AEAD layer is specified carefully. It is not the recorded replacement candidate.
 
 Drawbacks:
 
 - `crypto_kem` is not available in PHP 8.3 Sodium
-- The project would still need to specify KEM, KDF, AEAD, nonce handling, and AAD encoding
+- PHP 8.6 can expose libsodium `crypto_kem` only when built against libsodium 1.0.22 or later
+- libsodium.js exposes `crypto_kem` from version 0.8.3 onward
+- `crypto_kem` establishes a shared secret. It does not encrypt a field value by itself
+- The project would still need to specify KEM, KDF, AEAD, nonce handling, framing, and AAD encoding
 - That specification work is closer to protocol design than to calling one sealed-box function
 
-Status: **OPEN**. Do not assemble this construction in application code without a reviewed specification.
+Status: not selected. Do not assemble this construction in application code. Do not raise the PHP baseline as part of this decision.
 
 ### NaCl `crypto_box` with a client identity key
 

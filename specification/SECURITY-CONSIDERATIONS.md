@@ -1,6 +1,6 @@
 # Security Considerations
 
-Status: **PROPOSED**. This threat model describes the intended design. It is not an audit report.
+Status: **EXPERIMENTAL**. This threat model describes the intended design. CQ-01, CQ-02, and CQ-03 are recorded for protocol version `"1"`. It is not an independent security review and not an audit report.
 
 Related documents:
 
@@ -20,6 +20,8 @@ This is defense in depth on top of HTTPS, authentication, authorization, and inp
 If implemented correctly and used with HTTPS, the design can reduce exposure of selected field values in places that see request bodies after the browser encrypts them and before trusted backend code decrypts them. Examples include some application logs, debug dumps, and intermediaries that handle application requests after TLS termination.
 
 The design can also detect ciphertext modification, because sealed boxes include an authentication tag. Modified ciphertext should fail decryption.
+
+Version `"1"` does not provide native associated data. Outer `version`, `algorithm`, and `key_id` are not covered by the sealed-box tag. After decryption, the backend must compare the inner envelope with the outer payload and with the expected `field` and `purpose`. That comparison is mandatory protocol validation. It is not cryptographic AAD.
 
 These protections apply only to fields that are actually encrypted, only after encryption succeeds, and only while the private key remains secret.
 
@@ -118,6 +120,8 @@ The backend must:
 - decrypt, then verify that the inner envelope matches the outer fields and the expected `field` and `purpose`
 - reject any failure without falling back to plaintext
 
+Those inner-envelope checks are mandatory protocol validation. They are not cryptographic AAD. Version `"1"` does not claim native associated-data protection.
+
 Because anyone with the public key can encrypt, payload manipulation includes creating entirely new ciphertexts. Authorization and business validation cannot be skipped after decryption.
 
 ## Denial of service
@@ -167,4 +171,4 @@ Sensitive values can leak through logs even when the protocol is otherwise sound
 
 ## Implementation status
 
-No cryptographic code is present yet. These considerations must be re-checked when PHP, JavaScript, and Laravel implementations are written, and again during independent security review before 1.0.0.
+No cryptographic code is present yet. PHP 8.3 remains the backend baseline. The experimental version `"1"` scheme is `crypto_box_seal`. These considerations must be re-checked when PHP, JavaScript, and Laravel implementations are written, and again during independent security review before 1.0.0. Recording CQ-01 through CQ-03 does not complete that review and does not make the project production-ready.

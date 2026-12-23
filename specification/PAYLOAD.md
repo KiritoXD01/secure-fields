@@ -1,6 +1,6 @@
 # Payload
 
-Status: **PROPOSED**. The format below is a review draft. Field names and validation rules may change before any implementation is released.
+Status: **PROPOSED**. The format below is a review draft. CQ-01 records `crypto_box_seal` as the experimental version `"1"` algorithm. Envelope field names and validation rules may still change before any implementation is released. This document is not a frozen specification.
 
 Related documents:
 
@@ -27,7 +27,7 @@ The starting point for the outer object was:
 }
 ```
 
-That object is retained as the outer transport format. It is not sufficient by itself, because sealed boxes do not authenticate those outer fields. The encrypted plaintext therefore carries an inner envelope.
+That object is retained as the outer transport format. It is not sufficient by itself, because sealed boxes do not authenticate those outer fields. The encrypted plaintext therefore carries an inner envelope. That inner envelope is mandatory protocol validation. It is not cryptographic AAD.
 
 ## Outer payload
 
@@ -35,8 +35,8 @@ The outer payload is a JSON object with exactly these fields for version `"1"`:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `version` | string | Protocol version. Proposed initial value: `"1"`. |
-| `algorithm` | string | Algorithm identifier. Proposed initial value: `"crypto_box_seal"`. |
+| `version` | string | Protocol version. Experimental initial value: `"1"`. |
+| `algorithm` | string | Algorithm identifier. Experimental version `"1"` value: `"crypto_box_seal"`. |
 | `key_id` | string | Identifier of the backend key pair. |
 | `ciphertext` | string | Base64 encoding of the sealed box. |
 
@@ -145,6 +145,8 @@ The backend must validate in this order:
 11. Reject expired or not-yet-valid timestamps, allowing only a documented clock skew.
 12. Reject a reused `nonce` when the replay policy requires uniqueness.
 13. Return `value` to the application for ordinary input validation.
+
+Steps 9 and 10 are mandatory protocol validation. They are not cryptographic AAD.
 
 **OPEN:** maximum outer JSON size, maximum ciphertext size, and maximum inner plaintext size. Proposed starting limits for review: 8 KiB outer payload and 4 KiB inner plaintext. Those numbers are not final.
 
