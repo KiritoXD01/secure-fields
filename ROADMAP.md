@@ -1,6 +1,6 @@
 # Roadmap
 
-Secure Fields is experimental and not security-audited. Dates are not committed. Cryptographic decisions remain **PROPOSED** until they complete security review.
+Secure Fields is experimental and not security-audited. Dates are not committed. CQ-01 through CQ-03 are recorded as experimental decisions for protocol version `"1"`. Remaining protocol decisions stay `PROPOSED` or `OPEN` until they complete review. Recording those cryptographic decisions is not an independent security review and does not make the project production-ready.
 
 ## 0.1.0 — Protocol Foundation
 
@@ -9,7 +9,7 @@ Secure Fields is experimental and not security-audited. Dates are not committed.
 - Payload format
 - Threat model
 
-Status: in progress. Draft documents exist in [`specification/`](specification/). Decisions that still need review are marked `PROPOSED` or `OPEN`. The working list is [`specification/OPEN-QUESTIONS.md`](specification/OPEN-QUESTIONS.md).
+Status: in progress. Draft documents exist in [`specification/`](specification/). Experimental version `"1"` uses `crypto_box_seal`. PHP 8.3 remains the backend baseline. Envelope, replay, and other remaining decisions are marked `PROPOSED` or `OPEN`. The working list is [`specification/OPEN-QUESTIONS.md`](specification/OPEN-QUESTIONS.md).
 
 ## 0.2.0 — PHP Core
 
