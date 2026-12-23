@@ -82,7 +82,8 @@ Payment card data needs extra care. If the application backend holds the private
 
 The repository currently contains protocol drafts, architecture decision records, and placeholders for planned packages.
 
-- Experimental protocol version `"1"` uses `crypto_box_seal`. That decision is recorded, not independently reviewed, and not a frozen production protocol.
+- Experimental protocol version `"1"` uses `crypto_box_seal`. Envelope and validation rules are recorded experimental decisions. Those records are not independently reviewed and are not a frozen production protocol.
+- Version `"1"` does not claim replay safety, origin binding, or production readiness. `multipart/form-data` is deferred.
 - No PHP, JavaScript, or Laravel SDK is implemented.
 - No package has been published.
 - No independent security review has been completed.

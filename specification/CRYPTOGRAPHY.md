@@ -96,7 +96,7 @@ PHP's `sodium_crypto_box_seal()` documentation states that the ciphertext is not
 
 `crypto_box_seal` has no associated-data parameter. Outer JSON fields are not covered by the Poly1305 tag.
 
-Version `"1"` therefore requires protocol-layer context binding: place `version`, `algorithm`, `key_id`, `field`, `purpose`, timestamps, and `nonce` inside the encrypted envelope so they are integrity-protected after decryption. The backend must compare inner and outer values, and must reject an unexpected `field` or `purpose` for the receiving endpoint.
+Version `"1"` therefore requires protocol-layer context binding: place `version`, `algorithm`, `key_id`, `field`, `purpose`, timestamps, and `nonce` inside the encrypted envelope so they are integrity-protected after decryption. The backend must compare inner and outer values, and must reject an unexpected `field` or `purpose` for the receiving endpoint. Version `"1"` does not add origin, form identifier, or similar extra inner fields. Envelope `nonce` is 16 CSPRNG bytes and is not the sealed-box nonce.
 
 This binding is mandatory protocol validation. It is not cryptographic AAD. Documentation and implementations must not call it AAD. An attacker can still change outer fields; the backend must reject inconsistencies after decryption. A party who knows the public key can also create a new ciphertext.
 
@@ -112,14 +112,15 @@ Without additional controls:
 - a ciphertext for one field can be submitted as another field
 - a ciphertext created for one purpose can be submitted in another context
 
-**PROPOSED** controls:
+**EXPERIMENTAL** controls:
 
 - bind `field` and `purpose` in the inner envelope
-- include `nonce`, `iat`, and `exp`
-- require the server to enforce expiry
-- require the server to reject reused nonces for high-risk operations
+- include a 16-byte envelope `nonce`, `iat`, and `exp`
+- require the server to enforce the temporary expiry window in [PAYLOAD.md](PAYLOAD.md)
 
-**OPEN:** which field types require a nonce cache, and how long nonces are retained.
+Expiry does not prevent replay. Requiring the server to reject reused nonces remains an application policy.
+
+**OPEN:** the default replay policy, which field types require a nonce cache, and how long nonces are retained.
 
 ## Encoding requirements
 
@@ -136,7 +137,7 @@ PHP and libsodium.js sealed boxes are compatible when both sides use the same ra
 
 - Key generation, ephemeral sealed-box keys, and envelope nonces must use a cryptographically secure random source from the platform or library.
 - Do not use `Math.random()`, `rand()`, `mt_rand()`, or unique identifiers that are only statistically unique.
-- Do not reuse envelope nonces.
+- Generate each envelope nonce as 16 CSPRNG bytes. Do not reuse envelope nonces.
 - Do not attempt to supply a custom nonce to `crypto_box_seal`. The sealed-box construction derives its own nonce.
 
 ## Key rotation
