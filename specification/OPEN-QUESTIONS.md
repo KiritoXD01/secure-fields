@@ -29,6 +29,23 @@ These decisions were recorded on 2026-12-23. They apply to experimental protocol
 | CQ-01 | RESOLVED | Experimental version `"1"` uses `crypto_box_seal`. | PHP 8.3 Sodium and libsodium.js both provide sealed boxes. The decision remains experimental and not audited. See [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) and ADR-002. |
 | CQ-02 | RESOLVED | Native associated data is not mandatory for version `"1"`. Inner-envelope binding is mandatory protocol validation and must not be called AAD. | Sealed boxes have no associated-data API. Outer fields remain unbound by the Poly1305 tag. After decryption, the backend must compare inner and outer values and reject unexpected `field` or `purpose` values. |
 | CQ-03 | RESOLVED | If sealed boxes later fail review, the replacement candidate is HPKE Base mode. Do not implement HPKE now. | HPKE Base mode can provide `info` and native associated data. It is not available in PHP 8.3 Sodium or libsodium.js. `crypto_kem` plus AEAD is not the recorded replacement. PHP 8.3 remains the backend baseline. |
+| CQ-05 | RESOLVED | Experimental version `"1"` inner envelopes contain exactly `version`, `algorithm`, `key_id`, `field`, `purpose`, `iat`, `exp`, `nonce`, and `value`. All are required. Unknown members are invalid. | This set supports post-decryption checks for outer-field substitution, field swapping, purpose swapping, and freshness. It does not authenticate the sender or prove origin. See [PAYLOAD.md](PAYLOAD.md) and ADR-003. |
+| CQ-09 | RESOLVED | Envelope `nonce` is 16 CSPRNG bytes, encoded with standard Base64 and padding. | 16 bytes is enough unique-identifier entropy for form submissions and keeps payloads small. This nonce is not the sealed-box nonce. Presence of `nonce` is not replay detection. |
+| CQ-10 | RESOLVED | `purpose` is required for every deployment. It is application-defined and endpoint-checked. There is no protocol registry. `form-field` is only an example. | A required purpose lets two operations that share a field name refuse each other's ciphertexts. A registry is unnecessary for a local application context string. |
+| CQ-11 | RESOLVED | Version `"1"` does not add origin, form identifier, audience, tenant, or similar extra context fields. | Extra envelope fields would not prove origin or form identity. Colliding forms are separated by `purpose`. Keys must not be shared across applications. |
+| CQ-12 | RESOLVED in part | Parse and reject rules are frozen, including explicit duplicate-name detection. Canonical inner-JSON bytes remain open. | Sealed boxes decrypt first, then parse JSON, so interoperability needs shared reject rules more than one canonical serialization. See the remaining CQ-12 item below. |
+| CQ-13 | RESOLVED | Experimental limits are 4096-byte inner plaintext, 4144-byte sealed box, and 8192-byte outer JSON. | Public-key decryption must be bounded. These caps fit ordinary sensitive form fields. |
+| CQ-14 | RESOLVED | `key_id` is 1 to 64 characters from `A-Z`, `a-z`, `0-9`, `.`, `_`, and `-`. Matching is exact and case-sensitive. | A restricted identifier is easy to parse, safe to log, and hard to confuse with a path or Base64 blob. |
+| CQ-16 | RESOLVED | `application/json` carries the outer payload as an object member. `application/x-www-form-urlencoded` carries it as a serialized JSON string. Inner `field` matches the request name. `multipart/form-data` is deferred and is not part of experimental version `"1"`. | One representation per content type keeps clients and servers from disagreeing about what was encrypted. Multipart needs a later decision. |
+
+## Temporary experimental defaults
+
+These defaults were recorded on 2026-12-23 so experimental validators have numbers and behavior. They are not a final replay policy or a completed error-handling review.
+
+| ID | Status | Temporary default | Rationale |
+| --- | --- | --- | --- |
+| CQ-08 | TEMPORARY | Clients set `exp = iat + 300`. Servers accept `1 <= exp - iat <= 300` with 60 seconds of clock skew. Encrypt at submit. | Validators need a window. Expiry is freshness control, not replay detection. |
+| CQ-17 | TEMPORARY | Decryption and validation failures are indistinguishable HTTP 400 generic errors, with body `{"error":"invalid_payload"}`. | Distinct client errors can leak whether a key exists or why decryption failed. Version `"1"` does not claim timing-attack resistance. |
 
 ## Unresolved security questions
 
@@ -42,24 +59,19 @@ These decisions were recorded on 2026-12-23. They apply to experimental protocol
 
 | ID | Status | Question | Why it matters | Current draft |
 | --- | --- | --- | --- | --- |
-| CQ-05 | PROPOSED | Is the inner envelope field set sufficient? | Without bound context, a ciphertext can be replayed or submitted as a different field or purpose. | Inner fields: `version`, `algorithm`, `key_id`, `field`, `purpose`, `iat`, `exp`, `nonce`, `value`. |
-| CQ-06 | OPEN | What is the default replay policy? | Sealed boxes do not prevent replay. Payment and other state-changing operations need stronger reuse detection than low-risk fields. | Enforce expiry. Require nonce uniqueness for high-risk operations. |
-| CQ-07 | OPEN | Which field types require a nonce cache, and how long are nonces retained? | A nonce cache is the practical control for replay. Retention and storage location affect both security and operations. | Not specified. |
-| CQ-08 | OPEN | What are the default `exp - iat` window and clock-skew allowance? | Too long a window increases replay usefulness. Too short a window causes false rejects. | Clock skew candidate: 60 seconds. Not final. |
-| CQ-09 | OPEN | What nonce length should version `"1"` use? | The nonce must be unique and generated with a CSPRNG. Length affects collision risk and payload size. | 16 or 32 random bytes are both candidates. |
-| CQ-10 | OPEN | Is `purpose` required for every deployment, and is it application-defined or drawn from a registry? | Weak or missing purpose binding makes cross-context substitution easier. | `purpose` is currently required in the draft envelope. |
-| CQ-11 | OPEN | Is additional authenticated context required, such as origin or form identifier? | Field name alone may not distinguish two forms or two applications that share a key. | Not included in the current envelope. |
+| CQ-06 | OPEN | What is the default replay policy? | Sealed boxes do not prevent replay. Payment and other state-changing operations need stronger reuse detection than low-risk fields. | Temporary expiry checks are recorded. Require nonce uniqueness for high-risk operations. Do not claim replay safety. |
+| CQ-07 | OPEN | Which field types require a nonce cache, and how long are nonces retained? | A nonce cache is the practical control for replay. Retention and storage location affect both security and operations. | Envelope nonce length is recorded. Cache policy is not specified. |
+| CQ-08 | OPEN | What are the final `exp - iat` window and clock-skew allowance? | Too long a window increases replay usefulness. Too short a window causes false rejects. | Temporary experimental defaults: 300 seconds and 60 seconds. Not a final decision. |
 
 ### Payload format and validation
 
 | ID | Status | Question | Why it matters | Current draft |
 | --- | --- | --- | --- | --- |
-| CQ-12 | OPEN | What canonical JSON rules apply to the inner envelope? | Interoperability and any future signature or AAD binding depend on stable serialization, including key order and Unicode escaping. | UTF-8 JSON is required. Canonicalization is unspecified. |
-| CQ-13 | OPEN | What are the maximum outer JSON, ciphertext, and inner plaintext sizes? | Public-key decryption is expensive. Unbounded payloads create a denial-of-service risk. | Review candidates: 8 KiB outer payload, 4 KiB inner plaintext. Not final. |
-| CQ-14 | OPEN | What `key_id` format, length, and character set are allowed? | `key_id` selects the private key. Loose parsing can cause confusion or unexpected key lookup. | Candidate: 1 to 64 characters from `A-Z`, `a-z`, `0-9`, `.`, `_`, and `-`. |
+| CQ-12 | OPEN | What canonical JSON byte encoding, if any, applies to the inner envelope? | A later design that hashes, signs, or passes the serialized envelope as associated data would need stable bytes, including key order and Unicode escaping. | Parse and reject rules are recorded. Canonical inner-JSON bytes remain unspecified. |
 | CQ-15 | OPEN | Should a later version use Base64url without padding? | Standard Base64 is specified for version `"1"`. Form encoding may later prefer Base64url. | Version `"1"` uses standard Base64 with padding. |
-| CQ-16 | OPEN | How is the payload represented in `application/x-www-form-urlencoded` versus `application/json` requests? | Ambiguous HTTP representation can cause clients and servers to disagree about what was encrypted. | A protected field may be a JSON member or a serialized JSON string. Exact rules are unspecified. |
-| CQ-17 | PROPOSED | Should decryption and validation failures be indistinguishable to the client? | Distinct errors can leak whether a key exists or why decryption failed. | Generic client errors. See [PROTOCOL.md](PROTOCOL.md). |
+| CQ-17 | OPEN | Should the temporary generic-error default become the final client-error rule? | Distinct errors can leak whether a key exists or why decryption failed. | Temporary experimental default: indistinguishable HTTP 400 generic errors. See [PROTOCOL.md](PROTOCOL.md). |
+
+`multipart/form-data` is deferred. It is not part of experimental version `"1"`. CQ-16 records the JSON and form-urlencoded representations only.
 
 ### Keys, rotation, and public-key distribution
 
@@ -81,16 +93,16 @@ These decisions were recorded on 2026-12-23. They apply to experimental protocol
 
 ## Suggested next implementations
 
-CQ-01 through CQ-03 now have an experimental review outcome. Do not start package implementation until the envelope and validation rules are frozen enough for PHP and JavaScript code. CQ-05, CQ-09, CQ-10, CQ-11, CQ-12, CQ-13, CQ-14, and CQ-16 remain open for a separate review.
+CQ-01 through CQ-03 and the experimental envelope decisions now have a review outcome. Recording those decisions does not freeze the protocol, does not authorize treating Secure Fields as production-ready, and does not complete an independent security review. Package implementation is still not started in this repository. PHP and JavaScript code, when later authorized, should follow the recorded envelope and validation rules. CQ-04, CQ-06, CQ-07, remaining CQ-12 canonical bytes, deferred multipart, and the other operational questions stay open.
 
 ### Protocol foundation
 
-1. CQ-01 through CQ-03 are recorded as experimental decisions. Do not treat that record as a frozen protocol or an independent security review.
+1. CQ-01 through CQ-03 and the experimental envelope decisions are recorded. Do not treat that record as a frozen protocol or an independent security review.
 2. Keep CQ-04 open. Document that X25519 sealed boxes are not post-quantum secure.
-3. Close the inner-envelope questions: canonical JSON, nonce length, timestamp window, clock skew, `purpose`, and extra context fields.
-4. Close replay policy, including which operations require a nonce cache.
-5. Close public-key distribution, `key_id` format, size limits, and HTTP representation.
-6. Update [PROTOCOL.md](PROTOCOL.md), [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md), [PAYLOAD.md](PAYLOAD.md), [SECURITY-CONSIDERATIONS.md](SECURITY-CONSIDERATIONS.md), ADR-002, and ADR-003 to match those remaining decisions.
+3. Canonical inner-JSON bytes remain open under CQ-12. Do not require one serialization for version `"1"` unless a later design needs it.
+4. Close replay policy, including which operations require a nonce cache. Temporary expiry defaults are not replay safety.
+5. Close public-key distribution and the remaining operational key questions. `key_id` format and size limits are recorded. `multipart/form-data` remains deferred.
+6. Keep [PROTOCOL.md](PROTOCOL.md), [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md), [PAYLOAD.md](PAYLOAD.md), [SECURITY-CONSIDERATIONS.md](SECURITY-CONSIDERATIONS.md), ADR-002, and ADR-003 aligned with later accepted decisions.
 
 ### 0.2.0 — PHP core
 

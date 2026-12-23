@@ -1,6 +1,6 @@
 # Roadmap
 
-Secure Fields is experimental and not security-audited. Dates are not committed. CQ-01 through CQ-03 are recorded as experimental decisions for protocol version `"1"`. Remaining protocol decisions stay `PROPOSED` or `OPEN` until they complete review. Recording those cryptographic decisions is not an independent security review and does not make the project production-ready.
+Secure Fields is experimental and not security-audited. Dates are not committed. CQ-01 through CQ-03 and the experimental envelope decisions are recorded for protocol version `"1"`. Remaining protocol decisions stay `PROPOSED` or `OPEN` until they complete review. Recording those decisions is not an independent security review and does not make the project production-ready.
 
 ## 0.1.0 — Protocol Foundation
 
@@ -9,7 +9,7 @@ Secure Fields is experimental and not security-audited. Dates are not committed.
 - Payload format
 - Threat model
 
-Status: in progress. Draft documents exist in [`specification/`](specification/). Experimental version `"1"` uses `crypto_box_seal`. PHP 8.3 remains the backend baseline. Envelope, replay, and other remaining decisions are marked `PROPOSED` or `OPEN`. The working list is [`specification/OPEN-QUESTIONS.md`](specification/OPEN-QUESTIONS.md).
+Status: in progress. Draft documents exist in [`specification/`](specification/). Experimental version `"1"` uses `crypto_box_seal`. PHP 8.3 remains the backend baseline. Envelope field set, nonce length, `purpose`, parse and reject rules, size limits, `key_id` format, and JSON versus form-urlencoded representation are recorded as experimental decisions. Canonical inner-JSON bytes, replay policy, `multipart/form-data`, and other remaining decisions stay `OPEN` or deferred. Temporary expiry and generic-error defaults are documented for validators. The working list is [`specification/OPEN-QUESTIONS.md`](specification/OPEN-QUESTIONS.md).
 
 ## 0.2.0 — PHP Core
 

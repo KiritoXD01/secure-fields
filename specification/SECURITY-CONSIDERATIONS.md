@@ -1,6 +1,6 @@
 # Security Considerations
 
-Status: **EXPERIMENTAL**. This threat model describes the intended design. CQ-01, CQ-02, and CQ-03 are recorded for protocol version `"1"`. It is not an independent security review and not an audit report.
+Status: **EXPERIMENTAL**. This threat model describes the intended design. CQ-01, CQ-02, and CQ-03 are recorded for protocol version `"1"`. Envelope and validation rules are recorded experimental decisions. It is not an independent security review and not an audit report.
 
 Related documents:
 
@@ -23,6 +23,8 @@ The design can also detect ciphertext modification, because sealed boxes include
 
 Version `"1"` does not provide native associated data. Outer `version`, `algorithm`, and `key_id` are not covered by the sealed-box tag. After decryption, the backend must compare the inner envelope with the outer payload and with the expected `field` and `purpose`. That comparison is mandatory protocol validation. It is not cryptographic AAD.
 
+Field name alone is not enough when two operations can share a name. Version `"1"` requires an application-defined `purpose` and an endpoint check. It does not bind HTTP origin, form identifier, or tenant. Putting those values in the envelope would not prove them, because anyone with the public key can encrypt.
+
 These protections apply only to fields that are actually encrypted, only after encryption succeeds, and only while the private key remains secret.
 
 ## What the library does not protect against
@@ -39,7 +41,7 @@ Secure Fields does not protect against:
 - missing HTTPS
 - submission of attacker-chosen values encrypted to the public key
 
-A successful decryption proves that someone with the public key produced a well-formed ciphertext for that private key. It does not prove who the sender was.
+A successful decryption proves that someone with the public key produced a well-formed ciphertext for that private key. It does not prove who the sender was, which page origin encrypted the value, or which form produced it.
 
 ## Browser inspection
 
@@ -95,11 +97,13 @@ Required operational controls, which this repository does not yet implement:
 
 A captured outer payload can be submitted again unless the server detects reuse.
 
-**PROPOSED** mitigations are inner `nonce`, `iat`, and `exp`, plus server-side expiry checks and nonce tracking for high-risk operations. These controls are application protocol, not a property of sealed boxes.
+Experimental version `"1"` includes inner `nonce`, `iat`, and `exp`. Servers must enforce the temporary freshness window: clients set `exp = iat + 300`, and servers allow 60 seconds of clock skew. Clients should encrypt at submit. These controls are application protocol, not a property of sealed boxes.
+
+Expiry is freshness control. It is not replay detection. A captured payload can be replayed until `exp` plus skew unless the application also enforces nonce uniqueness. Presence of a 16-byte envelope nonce does not mean reused nonces are detected.
 
 Replay protection is especially important for payment, account-change, and other state-changing operations. Read-only display of a previously submitted value has a different risk profile.
 
-**OPEN:** the default replay policy.
+**OPEN:** the default replay policy, which field types require a nonce cache, and how long nonces are retained.
 
 ## Key rotation
 
@@ -118,9 +122,10 @@ The backend must:
 - allowlist `version` and `algorithm`
 - select keys only by an accepted `key_id`
 - decrypt, then verify that the inner envelope matches the outer fields and the expected `field` and `purpose`
+- reject a `field` that does not match the request member or parameter name
 - reject any failure without falling back to plaintext
 
-Those inner-envelope checks are mandatory protocol validation. They are not cryptographic AAD. Version `"1"` does not claim native associated-data protection.
+Those inner-envelope checks are mandatory protocol validation. They are not cryptographic AAD. Version `"1"` does not claim native associated-data protection, origin binding, or form-identifier binding.
 
 Because anyone with the public key can encrypt, payload manipulation includes creating entirely new ciphertexts. Authorization and business validation cannot be skipped after decryption.
 
@@ -128,14 +133,14 @@ Because anyone with the public key can encrypt, payload manipulation includes cr
 
 Public-key decryption is more expensive than reading a plaintext field. Attackers can submit large or numerous invalid payloads.
 
-Mitigations to specify before implementation:
+Experimental version `"1"` mitigations:
 
-- maximum request, payload, and ciphertext sizes
+- 4096-byte inner plaintext, 4144-byte sealed box, and 8192-byte outer JSON, checked before decryption whenever the check does not require the private key
 - rejection of invalid Base64 before decryption where possible
-- ordinary request rate limits
-- no expensive work on unknown versions or algorithms
+- no expensive work on unknown versions, algorithms, or malformed `key_id` values
+- ordinary request rate limits in the deploying application
 
-Exact size limits are **OPEN**.
+These size caps are experimental and apply per protected field. They are not a full HTTP request-size policy. Exact rate-limit guidance remains **OPEN**.
 
 ## Payment card security considerations
 
@@ -168,7 +173,8 @@ Sensitive values can leak through logs even when the protocol is otherwise sound
 - Do not log private keys or raw keypairs.
 - Do not include plaintext in exception messages.
 - Use generic client-facing errors for decryption and validation failure.
+- Temporary experimental default: every payload failure is the same HTTP 400 generic error. Do not tell the client whether a key exists, whether a MAC check failed, or why validation failed.
 
 ## Implementation status
 
-No cryptographic code is present yet. PHP 8.3 remains the backend baseline. The experimental version `"1"` scheme is `crypto_box_seal`. These considerations must be re-checked when PHP, JavaScript, and Laravel implementations are written, and again during independent security review before 1.0.0. Recording CQ-01 through CQ-03 does not complete that review and does not make the project production-ready.
+No cryptographic code is present yet. PHP 8.3 remains the backend baseline. The experimental version `"1"` scheme is `crypto_box_seal`. Envelope rules are recorded as experimental decisions. `multipart/form-data` is deferred and is not part of experimental version `"1"`. These considerations must be re-checked when PHP, JavaScript, and Laravel implementations are written, and again during independent security review before 1.0.0. Recording CQ-01 through CQ-03 and the envelope decisions does not complete that review, does not claim replay safety or origin binding, and does not make the project production-ready.

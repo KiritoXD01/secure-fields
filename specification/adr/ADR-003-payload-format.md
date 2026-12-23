@@ -2,9 +2,9 @@
 
 ## Status
 
-Proposed
+Accepted for the experimental protocol
 
-This decision is not final. Security review is still required.
+This decision is experimental and not audited. It is not an independent security review and does not make Secure Fields production-ready. Canonical inner-JSON bytes, replay policy, and `multipart/form-data` remain open or deferred.
 
 ## Context
 
@@ -28,14 +28,24 @@ Use a two-layer JSON format for protocol version `"1"`:
 - An outer payload with `version`, `algorithm`, `key_id`, and `ciphertext`.
 - An inner envelope, encrypted as UTF-8 JSON, containing `version`, `algorithm`, `key_id`, `field`, `purpose`, `iat`, `exp`, `nonce`, and `value`.
 
-Additional rules:
+Additional experimental rules, recorded 2026-12-23:
 
 - Experimental version `"1"` uses algorithm identifier `crypto_box_seal`.
+- The inner envelope contains exactly `version`, `algorithm`, `key_id`, `field`, `purpose`, `iat`, `exp`, `nonce`, and `value`. Unknown members are invalid.
+- `purpose` is required, application-defined, and endpoint-checked. There is no protocol registry. `form-field` is only an example.
+- Version `"1"` does not add origin, form identifier, audience, or similar extra context.
+- Envelope `nonce` is 16 CSPRNG bytes, encoded with standard Base64 and padding. It is not the sealed-box nonce.
+- `key_id` is 1 to 64 characters from `A-Z`, `a-z`, `0-9`, `.`, `_`, and `-`.
 - Encode keys, ciphertext, and nonces with standard Base64 and padding.
+- Parse and reject rules are specified in [`PAYLOAD.md`](../PAYLOAD.md), including explicit duplicate-name detection. Canonical inner-JSON bytes remain open.
+- Size limits are 4096-byte inner plaintext, 4144-byte sealed box, and 8192-byte outer JSON.
+- `application/json` carries the outer payload as an object member. `application/x-www-form-urlencoded` carries it as a serialized JSON string. Inner `field` matches the request name.
+- `multipart/form-data` is deferred and is not part of experimental version `"1"`.
+- Temporary expiry defaults: `exp = iat + 300`, 60 seconds of clock skew, encrypt at submit. Expiry is not replay detection.
+- Temporary error default: indistinguishable HTTP 400 generic errors.
 - Reject unknown versions, unknown algorithms, extra fields, and inner/outer mismatches.
 - Fail closed. Never fall back to plaintext.
 - Inner-envelope comparison is mandatory protocol validation. It is not cryptographic AAD. Native associated data is not mandatory for version `"1"`.
-- Treat the envelope field set and remaining validation details as **PROPOSED** until review closes the open questions in [`PAYLOAD.md`](../PAYLOAD.md).
 
 ## Alternatives considered
 
@@ -49,7 +59,8 @@ Additional rules:
 - Backends must parse and validate two JSON layers.
 - Clients must build the inner envelope before encryption.
 - Outer fields remain unauthenticated by `crypto_box_seal`. Detection of outer-field substitution depends on post-decryption validation.
-- Canonical JSON, size limits, nonce length, and timestamp windows remain **OPEN**.
+- Canonical inner-JSON bytes remain **OPEN**.
+- Default replay policy and nonce-cache retention remain **OPEN**.
 - Interoperability tests must cover both layers, including mismatch failures.
-- This ADR does not freeze the envelope and does not claim an independent security review.
+- This ADR records experimental envelope decisions. It does not claim replay safety, origin binding, an independent security review, or production readiness.
 
