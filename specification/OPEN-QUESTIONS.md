@@ -2,7 +2,7 @@
 
 This file is the working list of unresolved security decisions and suggested implementation tasks. Use it to pick up later work without reconstructing the review from the other specification documents.
 
-Secure Fields is experimental and not security-audited. Items here stay open until the related specification text and architecture decision records are updated.
+Secure Fields is experimental and not security-audited. Unresolved items stay open until the related specification text and architecture decision records are updated. Recorded experimental decisions are listed separately and are not an independent security review.
 
 Related documents:
 
@@ -20,15 +20,22 @@ When an item is resolved:
 2. Update the matching ADR if the decision changes protocol or payload design.
 3. Mark the item resolved in this file, with the date and a short rationale.
 
+## Resolved experimental decisions
+
+These decisions were recorded on 2026-12-23. They apply to experimental protocol version `"1"`. They are not an independent security review, do not freeze the protocol, and do not make Secure Fields production-ready.
+
+| ID | Status | Decision | Rationale |
+| --- | --- | --- | --- |
+| CQ-01 | RESOLVED | Experimental version `"1"` uses `crypto_box_seal`. | PHP 8.3 Sodium and libsodium.js both provide sealed boxes. The decision remains experimental and not audited. See [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) and ADR-002. |
+| CQ-02 | RESOLVED | Native associated data is not mandatory for version `"1"`. Inner-envelope binding is mandatory protocol validation and must not be called AAD. | Sealed boxes have no associated-data API. Outer fields remain unbound by the Poly1305 tag. After decryption, the backend must compare inner and outer values and reject unexpected `field` or `purpose` values. |
+| CQ-03 | RESOLVED | If sealed boxes later fail review, the replacement candidate is HPKE Base mode. Do not implement HPKE now. | HPKE Base mode can provide `info` and native associated data. It is not available in PHP 8.3 Sodium or libsodium.js. `crypto_kem` plus AEAD is not the recorded replacement. PHP 8.3 remains the backend baseline. |
+
 ## Unresolved security questions
 
 ### Cryptographic scheme
 
 | ID | Status | Question | Why it matters | Current draft |
 | --- | --- | --- | --- | --- |
-| CQ-01 | PROPOSED | Should protocol version `"1"` use `crypto_box_seal`? | Sealed boxes fit PHP 8.3 Sodium and libsodium.js, but libsodium now recommends `crypto_kem` plus authenticated encryption for new protocols. | Keep sealed boxes as the candidate. See [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) and ADR-002. |
-| CQ-02 | OPEN | Is native associated data mandatory? | Sealed boxes have no AAD API. Outer `version`, `algorithm`, and `key_id` are unbound unless repeated inside the ciphertext. | Bind context in an inner envelope. This is protocol-layer binding, not cryptographic AAD. |
-| CQ-03 | OPEN | If sealed boxes fail review, should the replacement be HPKE Base mode or `crypto_kem` plus AEAD? | Either alternative can provide AAD, but neither is available in PHP 8.3 Sodium. Both add library and interoperability work. | HPKE is the preferred alternative if native AAD is required. |
 | CQ-04 | OPEN | What is the post-quantum migration path? | X25519 sealed boxes are not post-quantum secure. Captured ciphertext could be decrypted later. | Document the limitation. No migration scheme is specified. |
 
 ### Context binding, replay, and substitution
@@ -74,16 +81,16 @@ When an item is resolved:
 
 ## Suggested next implementations
 
-Do not start package implementation until CQ-01 through CQ-03 have a review outcome. Payload work can proceed in parallel with that review, but PHP and JavaScript code should follow a frozen-enough draft of the envelope and validation rules.
+CQ-01 through CQ-03 now have an experimental review outcome. Do not start package implementation until the envelope and validation rules are frozen enough for PHP and JavaScript code. CQ-05, CQ-09, CQ-10, CQ-11, CQ-12, CQ-13, CQ-14, and CQ-16 remain open for a separate review.
 
 ### Protocol foundation
 
-1. Review ADR-002 and decide whether `crypto_box_seal` remains the version `"1"` candidate.
-2. Decide whether native AAD is mandatory. If it is, replace the candidate scheme before writing SDK code.
+1. CQ-01 through CQ-03 are recorded as experimental decisions. Do not treat that record as a frozen protocol or an independent security review.
+2. Keep CQ-04 open. Document that X25519 sealed boxes are not post-quantum secure.
 3. Close the inner-envelope questions: canonical JSON, nonce length, timestamp window, clock skew, `purpose`, and extra context fields.
 4. Close replay policy, including which operations require a nonce cache.
 5. Close public-key distribution, `key_id` format, size limits, and HTTP representation.
-6. Update [PROTOCOL.md](PROTOCOL.md), [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md), [PAYLOAD.md](PAYLOAD.md), [SECURITY-CONSIDERATIONS.md](SECURITY-CONSIDERATIONS.md), ADR-002, and ADR-003 to match those decisions.
+6. Update [PROTOCOL.md](PROTOCOL.md), [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md), [PAYLOAD.md](PAYLOAD.md), [SECURITY-CONSIDERATIONS.md](SECURITY-CONSIDERATIONS.md), ADR-002, and ADR-003 to match those remaining decisions.
 
 ### 0.2.0 — PHP core
 

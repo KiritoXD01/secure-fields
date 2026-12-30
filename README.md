@@ -82,10 +82,11 @@ Payment card data needs extra care. If the application backend holds the private
 
 The repository currently contains protocol drafts, architecture decision records, and placeholders for planned packages.
 
-- Cryptographic design is **PROPOSED**, not final.
+- Experimental protocol version `"1"` uses `crypto_box_seal`. That decision is recorded, not independently reviewed, and not a frozen production protocol.
 - No PHP, JavaScript, or Laravel SDK is implemented.
 - No package has been published.
 - No independent security review has been completed.
+- PHP 8.3 remains the backend baseline.
 
 Read the specification before proposing implementation work:
 

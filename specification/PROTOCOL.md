@@ -1,6 +1,6 @@
 # Protocol
 
-Status: **PROPOSED**. This document describes a candidate protocol for Secure Fields. It is not a frozen specification and has not completed security review.
+Status: **EXPERIMENTAL**. CQ-01, CQ-02, and CQ-03 are recorded for protocol version `"1"`. This document is not a frozen specification, has not completed an independent security review, and is not production-ready.
 
 Related documents:
 
@@ -67,7 +67,7 @@ The server must not assume that a successfully decrypted value came from a parti
 9. The backend applies replay and freshness checks required by the application.
 10. The application processes `value` as untrusted input.
 
-**PROPOSED:** encryption uses libsodium sealed boxes (`crypto_box_seal`). See [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md).
+**EXPERIMENTAL:** version `"1"` encryption uses libsodium sealed boxes (`crypto_box_seal`). See [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md).
 
 ## Message structure
 
@@ -86,7 +86,7 @@ The outer payload is JSON transported with the form or API request:
 }
 ```
 
-These outer fields are visible to any party that can read the request. Under the proposed sealed-box scheme they are **not** cryptographically authenticated by themselves.
+These outer fields are visible to any party that can read the request. Under the experimental sealed-box scheme they are **not** cryptographically authenticated by themselves.
 
 ### Inner envelope
 
@@ -108,13 +108,15 @@ The inner envelope is the plaintext that is encrypted. It is the layer that can 
 
 After decryption, the backend must verify that inner `version`, `algorithm`, and `key_id` match the outer payload and the key actually used. A mismatch is a validation failure.
 
+This inner-envelope comparison is mandatory protocol validation. It is not cryptographic AAD. Native associated data is not mandatory for version `"1"`.
+
 **OPEN:** canonical JSON serialization rules, exact timestamp window, nonce length, and whether `purpose` is required for every deployment.
 
 See [PAYLOAD.md](PAYLOAD.md) for field definitions and validation behavior.
 
 ## Version negotiation
 
-- The client and server share an explicit protocol `version` string. The initial proposed value is `"1"`.
+- The client and server share an explicit protocol `version` string. The experimental initial value is `"1"`.
 - The server publishes the versions it accepts.
 - The client must use a version the server currently accepts.
 - The server must reject unknown versions. It must not guess or fall back to an older parser.
@@ -162,18 +164,20 @@ All implementations must:
 - Produce ciphertext that other implementations can decrypt with the matching private key.
 - Reject the same classes of invalid payloads.
 
-PHP Sodium and libsodium.js are the first planned implementations of `crypto_box_seal`. Interoperability tests in `tests/interoperability/` are required before any stable release.
+PHP 8.3 Sodium and libsodium.js are the first planned implementations of `crypto_box_seal`. PHP 8.3 remains the backend baseline. Interoperability tests in `tests/interoperability/` are required before any stable release.
 
-## Decisions still requiring review
+## Recorded and remaining decisions
 
 | Topic | Status |
 | --- | --- |
-| Sealed boxes as the v1 algorithm | PROPOSED |
+| Sealed boxes as the experimental v1 algorithm | EXPERIMENTAL |
+| Native associated data mandatory for v1 | No. Inner-envelope binding is mandatory protocol validation, not AAD |
+| Replacement if sealed boxes later fail review | HPKE Base mode. Do not implement HPKE now |
 | Inner envelope field set | PROPOSED |
 | Canonical JSON | OPEN |
 | Public key authenticity | OPEN |
 | Replay policy by field type | OPEN |
 | Maximum payload sizes | OPEN |
-| HPKE or `crypto_kem` plus AEAD as a replacement | OPEN |
+| Post-quantum migration path | OPEN |
 
 The full working list, including suggested next implementations, is in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md).

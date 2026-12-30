@@ -19,7 +19,7 @@ Implementations need a shared payload format. An initial conceptual object was:
 }
 ```
 
-That object identifies version, algorithm, and key, and carries ciphertext. Under the proposed sealed-box scheme, those outer fields are not authenticated by the encryption primitive. Field substitution, algorithm confusion, and key-identifier swapping therefore remain possible unless the decrypted plaintext binds the same context.
+That object identifies version, algorithm, and key, and carries ciphertext. Under the experimental sealed-box scheme, those outer fields are not authenticated by the encryption primitive. Field substitution, algorithm confusion, and key-identifier swapping therefore remain possible unless the decrypted plaintext binds the same context.
 
 ## Decision
 
@@ -30,10 +30,12 @@ Use a two-layer JSON format for protocol version `"1"`:
 
 Additional rules:
 
+- Experimental version `"1"` uses algorithm identifier `crypto_box_seal`.
 - Encode keys, ciphertext, and nonces with standard Base64 and padding.
 - Reject unknown versions, unknown algorithms, extra fields, and inner/outer mismatches.
 - Fail closed. Never fall back to plaintext.
-- Treat this format as **PROPOSED** until review closes the open questions in [`PAYLOAD.md`](../PAYLOAD.md).
+- Inner-envelope comparison is mandatory protocol validation. It is not cryptographic AAD. Native associated data is not mandatory for version `"1"`.
+- Treat the envelope field set and remaining validation details as **PROPOSED** until review closes the open questions in [`PAYLOAD.md`](../PAYLOAD.md).
 
 ## Alternatives considered
 
@@ -46,5 +48,8 @@ Additional rules:
 
 - Backends must parse and validate two JSON layers.
 - Clients must build the inner envelope before encryption.
+- Outer fields remain unauthenticated by `crypto_box_seal`. Detection of outer-field substitution depends on post-decryption validation.
 - Canonical JSON, size limits, nonce length, and timestamp windows remain **OPEN**.
 - Interoperability tests must cover both layers, including mismatch failures.
+- This ADR does not freeze the envelope and does not claim an independent security review.
+
