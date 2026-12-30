@@ -4,16 +4,32 @@ Thank you for considering a contribution. This project is experimental and not s
 
 ## Development setup
 
-The repository is currently a documentation and specification foundation. PHP and JavaScript packages are not implemented yet.
+The repository contains experimental PHP and JavaScript packages. They are unreleased and not production-ready.
 
-When those packages exist, the expected baseline is:
+Expected baseline:
 
 - PHP 8.3 or later, with the Sodium extension
 - Composer for PHP dependencies
 - A current Node.js LTS release and npm for JavaScript dependencies
 - Git
 
-Until package manifests exist, documentation and specification changes can be prepared with a text editor and reviewed as Markdown.
+Install and check the packages from the repository root:
+
+```bash
+composer install --working-dir=packages/php
+npm ci --prefix packages/javascript
+```
+
+```bash
+composer test --working-dir=packages/php
+composer stan --working-dir=packages/php
+composer cs --working-dir=packages/php
+npm test --prefix packages/javascript
+npm run lint --prefix packages/javascript
+npm run format --prefix packages/javascript
+npm run build --prefix packages/javascript
+tests/interoperability/run.sh
+```
 
 Do not commit secrets, private keys, `.env` files, or real personal data. Use clearly fake fixtures in tests and examples.
 
@@ -58,22 +74,18 @@ Do not mark cryptographic decisions as final in a pull request unless the specif
 
 ## Testing expectations
 
-When implementation begins:
-
 - PHP changes should include PHPUnit tests and pass PHPStan at the project's configured level.
 - JavaScript changes should include Vitest tests and pass ESLint.
 - Cross-language behavior belongs in `tests/interoperability/`.
 - Tests must cover invalid payloads, decryption failure, and rejection of unknown versions or algorithms.
 - Tests must not use real secrets or production keys.
 
-Until implementations exist, specification changes should include examples of valid and invalid payloads where that helps review.
-
 ## Documentation expectations
 
 - Use precise security language. Do not claim protection the design does not provide.
-- Mark unresolved protocol decisions as `PROPOSED` or `OPEN`.
+- Mark unresolved protocol decisions as `PROPOSED` or `OPEN`. Temporary experimental defaults must stay labeled temporary.
 - Keep README, specification, and architecture decision records consistent.
-- Label unimplemented APIs as conceptual.
+- Describe implemented experimental APIs accurately. Do not present them as released or production-ready.
 - Update `ROADMAP.md` when milestone scope changes.
 
 ## Security-sensitive contribution requirements
