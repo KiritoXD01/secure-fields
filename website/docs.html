@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentación de Secure Fields — protocolo experimental, paquetes no publicados.">
+  <title>Documentación · Secure Fields</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-lang="es">Saltar al contenido</a>
+  <a class="skip-link" href="#main" data-lang="en" hidden>Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>Secure Fields</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main">
+        <a href="index.html" data-lang="es">Inicio</a>
+        <a href="index.html" data-lang="en" hidden>Home</a>
+        <a href="docs.html" aria-current="page" data-lang="es">Documentación</a>
+        <a href="docs.html" aria-current="page" data-lang="en" hidden>Documentation</a>
+        <a href="https://github.com/KiritoXD01/secure-fields" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="hero">
+      <div data-lang="es">
+        <h1>Documentación</h1>
+        <p class="lead">Resumen fiel del repositorio. Las guías de implementación detalladas llegarán cuando existan paquetes publicados.</p>
+      </div>
+      <div data-lang="en" hidden>
+        <h1>Documentation</h1>
+        <p class="lead">Faithful summary of the repository. Detailed implementation guides will arrive when packages are published.</p>
+      </div>
+      <div class="banner" data-lang="es" role="note">
+        <strong>Experimental / no auditado.</strong> No hay paquetes Composer ni npm instalables. El protocolo y la criptografía están marcados como PROPUESTOS o ABIERTOS donde corresponda.
+      </div>
+      <div class="banner" data-lang="en" hidden role="note">
+        <strong>Experimental / not audited.</strong> No installable Composer or npm packages exist. Protocol and cryptography are marked PROPOSED or OPEN where applicable.
+      </div>
+      <p><a href="index.html" data-lang="es">← Volver al inicio</a><a href="index.html" data-lang="en" hidden>← Back to home</a></p>
+    </header>
+
+    <section id="getting-started" aria-labelledby="gs-heading">
+      <h2 id="gs-heading" data-lang="es">Primeros pasos</h2>
+      <h2 data-lang="en" hidden>Getting started</h2>
+      <div data-lang="es">
+        <p>El repositorio es hoy una base de especificación y documentación. PHP y JavaScript <strong>no están implementados</strong>.</p>
+        <p>Cuando existan paquetes, la línea base esperada (según <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a>) incluirá PHP 8.3+ con extensión Sodium, Composer, Node.js LTS y npm. Hasta que haya manifiestos de paquete, prepara cambios de especificación como Markdown.</p>
+      </div>
+      <div data-lang="en" hidden>
+        <p>The repository is currently a specification and documentation foundation. PHP and JavaScript are <strong>not implemented</strong>.</p>
+        <p>When packages exist, the expected baseline per <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a> includes PHP 8.3+ with the Sodium extension, Composer, Node.js LTS, and npm. Until package manifests exist, prepare specification changes as Markdown.</p>
+      </div>
+      <div class="placeholder" data-lang="es">
+        <strong>Próximamente — instalación</strong>
+        No incluyas comandos <code>composer require</code> ni <code>npm install</code> de paquetes Secure Fields: aún no se han publicado.
+      </div>
+      <div class="placeholder" data-lang="en" hidden>
+        <strong>Coming later — installation</strong>
+        Do not use <code>composer require</code> or <code>npm install</code> for Secure Fields packages—they are not released yet.
+      </div>
+    </section>
+
+    <section id="protocol" aria-labelledby="protocol-heading">
+      <h2 id="protocol-heading" data-lang="es">Visión general del protocolo</h2>
+      <h2 data-lang="en" hidden>Protocol overview</h2>
+      <div data-lang="es">
+        <p>Estado: <strong>EXPERIMENTAL</strong>. No es una especificación congelada ni lista para producción. Fuente: <a href="../specification/PROTOCOL.md">specification/PROTOCOL.md</a>.</p>
+        <p><strong>Objetivos:</strong> cifrar valores seleccionados antes de enviarlos al backend; mantener la clave privada solo en infraestructura de confianza; versionado e identificación de claves; interoperabilidad entre lenguajes; fallar de forma segura (sin enviar texto plano si el cifrado falla).</p>
+        <p><strong>No objetivos:</strong> sustituir HTTPS; autenticar al usuario; mitigar XSS o backend comprometido; ofrecer un programa PCI DSS.</p>
+      </div>
+      <div data-lang="en" hidden>
+        <p>Status: <strong>EXPERIMENTAL</strong>. Not a frozen specification or production-ready. Source: <a href="../specification/PROTOCOL.md">specification/PROTOCOL.md</a>.</p>
+        <p><strong>Goals:</strong> encrypt selected fields before they reach the backend; keep the private key on trusted infrastructure; versioning and key identification; cross-language interoperability; fail closed (no plaintext when encryption fails).</p>
+        <p><strong>Non-goals:</strong> replacing HTTPS; authenticating the user; mitigating XSS or a compromised backend; providing a PCI DSS compliance program.</p>
+      </div>
+      <h3 data-lang="es">Ciclo de vida (resumen)</h3>
+      <h3 data-lang="en" hidden>Lifecycle (summary)</h3>
+      <ol data-lang="es">
+        <li>Backend crea par de claves y asigna <code>key_id</code>.</li>
+        <li>Publica clave pública, <code>key_id</code>, <code>version</code> y algoritmo.</li>
+        <li>Cliente obtiene metadatos por HTTPS.</li>
+        <li>Por cada campo protegido: sobre interno (envelope) con valor y metadatos de enlace.</li>
+        <li>Serializa el sobre interno como JSON UTF-8 y cifra con la clave pública del backend.</li>
+        <li>Envía la carga externa JSON por HTTPS; el backend valida, descifra y trata <code>value</code> como no confiable.</li>
+      </ol>
+      <ol data-lang="en" hidden>
+        <li>Backend creates a key pair and assigns <code>key_id</code>.</li>
+        <li>Publishes public key, <code>key_id</code>, <code>version</code>, and algorithm.</li>
+        <li>Client fetches metadata over HTTPS.</li>
+        <li>Per protected field: inner envelope with value and binding metadata.</li>
+        <li>Serializes inner envelope as UTF-8 JSON and encrypts to the backend public key.</li>
+        <li>Submits outer JSON over HTTPS; backend validates, decrypts, and treats <code>value</code> as untrusted.</li>
+      </ol>
+      <p data-lang="es"><strong>EXPERIMENTAL:</strong> la versión <code>"1"</code> propone libsodium sealed boxes (<code>crypto_box_seal</code>). Ver <a href="../specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
+      <p data-lang="en" hidden><strong>EXPERIMENTAL:</strong> version <code>"1"</code> proposes libsodium sealed boxes (<code>crypto_box_seal</code>). See <a href="../specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
+    </section>
+
+    <section id="payload" aria-labelledby="payload-heading">
+      <h2 id="payload-heading" data-lang="es">Formato de carga (alto nivel)</h2>
+      <h2 data-lang="en" hidden>Payload shape (high level)</h2>
+      <div data-lang="es">
+        <p>Dos capas. Fuente: <a href="../specification/PAYLOAD.md">specification/PAYLOAD.md</a> (estado <strong>PROPUESTO</strong>).</p>
+        <p><strong>Carga externa</strong> (JSON con el formulario o la API): campos <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>ciphertext</code> (Base64 del sealed box). Para la versión <code>"1"</code>, valores experimentales: <code>version</code> = <code>"1"</code>, <code>algorithm</code> = <code>"crypto_box_seal"</code>.</p>
+        <p><strong>Sobre interno</strong> (JSON UTF-8 cifrado dentro de <code>ciphertext</code>): incluye entre otros <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>field</code>, <code>purpose</code>, <code>iat</code>, <code>exp</code>, <code>nonce</code>, <code>value</code>. El backend debe comparar el interior con la carga externa; los campos externos no están cubiertos por la etiqueta del sealed box.</p>
+      </div>
+      <div data-lang="en" hidden>
+        <p>Two layers. Source: <a href="../specification/PAYLOAD.md">specification/PAYLOAD.md</a> (<strong>PROPOSED</strong> status).</p>
+        <p><strong>Outer payload</strong> (JSON with the form or API): fields <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>ciphertext</code> (Base64 sealed box). For version <code>"1"</code>, experimental values: <code>version</code> = <code>"1"</code>, <code>algorithm</code> = <code>"crypto_box_seal"</code>.</p>
+        <p><strong>Inner envelope</strong> (UTF-8 JSON encrypted inside <code>ciphertext</code>): includes <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>field</code>, <code>purpose</code>, <code>iat</code>, <code>exp</code>, <code>nonce</code>, <code>value</code>, among others. The backend must compare inner and outer; outer fields are not covered by the sealed-box authentication tag.</p>
+      </div>
+      <pre>{
+  "version": "1",
+  "algorithm": "crypto_box_seal",
+  "key_id": "key_01",
+  "ciphertext": "BASE64_ENCODED_CIPHERTEXT"
+}</pre>
+    </section>
+
+    <section id="security" aria-labelledby="sec-doc-heading">
+      <h2 id="sec-doc-heading" data-lang="es">Consideraciones de seguridad</h2>
+      <h2 data-lang="en" hidden>Security considerations</h2>
+      <div data-lang="es">
+        <p>Modelo de amenazas <strong>EXPERIMENTAL</strong>: <a href="../specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a>.</p>
+        <ul>
+          <li>HTTPS obligatorio para página, scripts, clave pública y envío de cargas.</li>
+          <li>Defensa en profundidad sobre autenticación, autorización y validación.</li>
+          <li>Puede reducir exposición en algunos logs e intermediarios <em>después</em> del cifrado en el cliente, para campos realmente cifrados.</li>
+          <li>Los sealed boxes detectan modificación de <code>ciphertext</code>; no autentican quién envió el mensaje.</li>
+        </ul>
+        <p><strong>No protege contra:</strong> XSS, extensiones comprometidas, malware en el cliente, backend comprometido, robo de clave privada, HTTPS ausente, reenvío de cargas capturadas (requiere controles de aplicación con <code>nonce</code>, <code>iat</code>, <code>exp</code> — mitigaciones <strong>PROPUESTAS</strong>), ni envío de valores elegidos por un atacante cifrados con la clave pública.</p>
+        <p>Tarjetas: no elimina el alcance PCI DSS si el backend puede descifrar el PAN; no almacenar CVV tras la autorización.</p>
+      </div>
+      <div data-lang="en" hidden>
+        <p><strong>EXPERIMENTAL</strong> threat model: <a href="../specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a>.</p>
+        <ul>
+          <li>HTTPS required for pages, scripts, public key fetch, and payload submission.</li>
+          <li>Defense in depth on top of authentication, authorization, and validation.</li>
+          <li>May reduce exposure in some logs and intermediaries <em>after</em> client encryption, for fields actually encrypted.</li>
+          <li>Sealed boxes detect <code>ciphertext</code> modification; they do not authenticate who sent the message.</li>
+        </ul>
+        <p><strong>Does not protect against:</strong> XSS, compromised extensions, client malware, compromised backend, private key theft, missing HTTPS, replay of captured payloads (needs application controls with <code>nonce</code>, <code>iat</code>, <code>exp</code>—<strong>PROPOSED</strong> mitigations), or attacker-chosen values encrypted to the public key.</p>
+        <p>Payment cards: does not remove PCI DSS scope if the backend can decrypt the PAN; do not store CVV after authorization.</p>
+      </div>
+    </section>
+
+    <section id="packages" aria-labelledby="pkg-doc-heading">
+      <h2 id="pkg-doc-heading" data-lang="es">Paquetes</h2>
+      <h2 data-lang="en" hidden>Packages</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" data-lang="es">Componente</th>
+            <th scope="col" data-lang="en" hidden>Component</th>
+            <th scope="col">ID</th>
+            <th scope="col" data-lang="es">Estado</th>
+            <th scope="col" data-lang="en" hidden>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PHP core</td>
+            <td><code>secure-fields/php</code></td>
+            <td>
+              <span data-lang="es">Planificado, sin código — <a href="../packages/php/README.md">README</a></span>
+              <span data-lang="en" hidden>Planned, no code — <a href="../packages/php/README.md">README</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td>JavaScript SDK</td>
+            <td><code>@secure-fields/javascript</code></td>
+            <td>
+              <span data-lang="es">Planificado, sin código — <a href="../packages/javascript/README.md">README</a></span>
+              <span data-lang="en" hidden>Planned, no code — <a href="../packages/javascript/README.md">README</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td>Laravel</td>
+            <td><code>secure-fields/laravel</code></td>
+            <td>
+              <span data-lang="es">Planificado; depende del núcleo PHP — <a href="../packages/laravel/README.md">README</a></span>
+              <span data-lang="en" hidden>Planned; depends on PHP core — <a href="../packages/laravel/README.md">README</a></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p data-lang="es">API <em>conceptual</em> (no implementada):</p>
+      <p data-lang="en" hidden><em>Conceptual</em> API (not implemented):</p>
+      <pre>// JavaScript (conceptual)
+const secureFields = new SecureFields({
+    publicKeyUrl: '/secure-fields/public-key'
+});
+await secureFields.attach('#payment-form');
+
+// PHP (conceptual)
+$secureFields->decrypt($payload);</pre>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading" data-lang="es">Hoja de ruta</h2>
+      <h2 data-lang="en" hidden>Roadmap</h2>
+      <p data-lang="es">Sin fechas comprometidas. Decisiones criptográficas <strong>PROPUESTAS</strong> hasta completar revisión de seguridad. <a href="../ROADMAP.md">ROADMAP.md</a></p>
+      <p data-lang="en" hidden>No committed dates. Cryptographic decisions remain <strong>PROPOSED</strong> until security review. <a href="../ROADMAP.md">ROADMAP.md</a></p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" data-lang="es">Versión</th>
+            <th scope="col" data-lang="en" hidden>Version</th>
+            <th scope="col" data-lang="es">Alcance</th>
+            <th scope="col" data-lang="en" hidden>Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0.1.0</td>
+            <td>
+              <span data-lang="es">Fundamentos del protocolo (en progreso; borradores en <code>specification/</code>)</span>
+              <span data-lang="en" hidden>Protocol foundation (in progress; drafts in <code>specification/</code>)</span>
+            </td>
+          </tr>
+          <tr>
+            <td>0.2.0</td>
+            <td>
+              <span data-lang="es">Núcleo PHP independiente de Laravel</span>
+              <span data-lang="en" hidden>PHP core independent of Laravel</span>
+            </td>
+          </tr>
+          <tr>
+            <td>0.3.0</td>
+            <td>
+              <span data-lang="es">SDK JavaScript independiente de frameworks</span>
+              <span data-lang="en" hidden>JavaScript SDK independent of frameworks</span>
+            </td>
+          </tr>
+          <tr>
+            <td>0.4.0</td>
+            <td>
+              <span data-lang="es">Integración Laravel sobre el núcleo PHP</span>
+              <span data-lang="en" hidden>Laravel integration on PHP core</span>
+            </td>
+          </tr>
+          <tr>
+            <td>1.0.0</td>
+            <td>
+              <span data-lang="es">Interoperabilidad, documentación, auditoría independiente, protocolo estable</span>
+              <span data-lang="en" hidden>Interoperability, documentation, independent security review, stable protocol</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contributing" aria-labelledby="contrib-doc-heading">
+      <h2 id="contrib-doc-heading" data-lang="es">Contribuir</h2>
+      <h2 data-lang="en" hidden>Contributing</h2>
+      <p data-lang="es">Lee <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a>. Prefijos de rama sugeridos: <code>docs/</code>, <code>spec/</code>, <code>feat/</code>, <code>fix/</code>, <code>chore/</code>. Seguridad: <a href="../SECURITY.md">SECURITY.md</a> (informes privados, no issues públicos).</p>
+      <p data-lang="en" hidden>Read <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a>. Suggested branch prefixes: <code>docs/</code>, <code>spec/</code>, <code>feat/</code>, <code>fix/</code>, <code>chore/</code>. Security: <a href="../SECURITY.md">SECURITY.md</a> (private reports, not public issues).</p>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading" data-lang="es">Fuentes en el repositorio</h2>
+      <h2 data-lang="en" hidden>Repository sources</h2>
+      <ul>
+        <li><a href="../README.md">README.md</a></li>
+        <li><a href="../specification/PROTOCOL.md">specification/PROTOCOL.md</a></li>
+        <li><a href="../specification/CRYPTOGRAPHY.md">specification/CRYPTOGRAPHY.md</a></li>
+        <li><a href="../specification/PAYLOAD.md">specification/PAYLOAD.md</a></li>
+        <li><a href="../specification/SECURITY-CONSIDERATIONS.md">specification/SECURITY-CONSIDERATIONS.md</a></li>
+        <li><a href="../specification/OPEN-QUESTIONS.md">specification/OPEN-QUESTIONS.md</a></li>
+        <li><a href="../specification/adr/">specification/adr/</a></li>
+      </ul>
+    </section>
+
+    <section id="coming-later" aria-labelledby="later-heading">
+      <h2 id="later-heading" data-lang="es">Próximamente</h2>
+      <h2 data-lang="en" hidden>Coming later</h2>
+      <div class="placeholder" data-lang="es">
+        <strong>Guías de implementación</strong>
+        Tutoriales paso a paso, ejemplos ejecutables y referencia de API aparecerán tras publicar <code>secure-fields/php</code> y <code>@secure-fields/javascript</code>.
+      </div>
+      <div class="placeholder" data-lang="en" hidden>
+        <strong>Implementation guides</strong>
+        Step-by-step tutorials, runnable examples, and API reference will appear after <code>secure-fields/php</code> and <code>@secure-fields/javascript</code> are published.
+      </div>
+      <div class="placeholder" data-lang="es">
+        <strong>Integración Laravel</strong>
+        Documentación de proveedor de servicios, configuración y facade cuando exista <code>secure-fields/laravel</code>.
+      </div>
+      <div class="placeholder" data-lang="en" hidden>
+        <strong>Laravel integration</strong>
+        Service provider, configuration, and facade documentation when <code>secure-fields/laravel</code> exists.
+      </div>
+      <div class="placeholder" data-lang="es">
+        <strong>Pruebas de interoperabilidad</strong>
+        Resultados publicados previstos para la ruta hacia 1.0.0.
+      </div>
+      <div class="placeholder" data-lang="en" hidden>
+        <strong>Interoperability tests</strong>
+        Published results expected on the path to 1.0.0.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-lang="es">Secure Fields · MIT · <a href="index.html">Inicio</a></p>
+    <p data-lang="en" hidden>Secure Fields · MIT · <a href="index.html">Home</a></p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+</body>
+</html>

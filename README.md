@@ -88,6 +88,8 @@ The repository currently contains protocol drafts, architecture decision records
 - No independent security review has been completed.
 - PHP 8.3 remains the backend baseline.
 
+A static bilingual site preview lives in [`website/`](website/). It summarizes this repository; packages remain unreleased.
+
 Read the specification before proposing implementation work:
 
 - [specification/PROTOCOL.md](specification/PROTOCOL.md)
