@@ -40,6 +40,19 @@
       btn.setAttribute("aria-pressed", btnLang === lang ? "true" : "false");
     });
 
+    document.querySelectorAll("td[data-label-es]").forEach(function (td) {
+      var label = lang === "en" ? td.getAttribute("data-label-en") : td.getAttribute("data-label-es");
+      if (label) {
+        td.setAttribute("data-label", label);
+      }
+    });
+
+    var root = document.documentElement;
+    var pageTitle = root.getAttribute("data-title-" + lang);
+    if (pageTitle) {
+      document.title = pageTitle;
+    }
+
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch (e) {

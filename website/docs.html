@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-title-es="Documentación · Secure Fields" data-title-en="Documentation · Secure Fields">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -157,43 +157,49 @@
     <section id="packages" aria-labelledby="pkg-doc-heading">
       <h2 id="pkg-doc-heading" data-lang="es">Paquetes</h2>
       <h2 data-lang="en" hidden>Packages</h2>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col" data-lang="es">Componente</th>
-            <th scope="col" data-lang="en" hidden>Component</th>
-            <th scope="col">ID</th>
-            <th scope="col" data-lang="es">Estado</th>
-            <th scope="col" data-lang="en" hidden>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>PHP core</td>
-            <td><code>secure-fields/php</code></td>
-            <td>
-              <span data-lang="es">Planificado, sin código — <a href="../packages/php/README.md">README</a></span>
-              <span data-lang="en" hidden>Planned, no code — <a href="../packages/php/README.md">README</a></span>
-            </td>
-          </tr>
-          <tr>
-            <td>JavaScript SDK</td>
-            <td><code>@secure-fields/javascript</code></td>
-            <td>
-              <span data-lang="es">Planificado, sin código — <a href="../packages/javascript/README.md">README</a></span>
-              <span data-lang="en" hidden>Planned, no code — <a href="../packages/javascript/README.md">README</a></span>
-            </td>
-          </tr>
-          <tr>
-            <td>Laravel</td>
-            <td><code>secure-fields/laravel</code></td>
-            <td>
-              <span data-lang="es">Planificado; depende del núcleo PHP — <a href="../packages/laravel/README.md">README</a></span>
-              <span data-lang="en" hidden>Planned; depends on PHP core — <a href="../packages/laravel/README.md">README</a></span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap table-stack">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span data-lang="es">Componente</span>
+                <span data-lang="en" hidden>Component</span>
+              </th>
+              <th scope="col">ID</th>
+              <th scope="col">
+                <span data-lang="es">Estado</span>
+                <span data-lang="en" hidden>Status</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label-es="Componente" data-label-en="Component">PHP core</td>
+              <td data-label-es="ID" data-label-en="ID"><code>secure-fields/php</code></td>
+              <td data-label-es="Estado" data-label-en="Status">
+                <span data-lang="es">Planificado, sin código — <a href="../packages/php/README.md">README</a></span>
+                <span data-lang="en" hidden>Planned, no code — <a href="../packages/php/README.md">README</a></span>
+              </td>
+            </tr>
+            <tr>
+              <td data-label-es="Componente" data-label-en="Component">JavaScript SDK</td>
+              <td data-label-es="ID" data-label-en="ID"><code>@secure-fields/javascript</code></td>
+              <td data-label-es="Estado" data-label-en="Status">
+                <span data-lang="es">Planificado, sin código — <a href="../packages/javascript/README.md">README</a></span>
+                <span data-lang="en" hidden>Planned, no code — <a href="../packages/javascript/README.md">README</a></span>
+              </td>
+            </tr>
+            <tr>
+              <td data-label-es="Componente" data-label-en="Component">Laravel</td>
+              <td data-label-es="ID" data-label-en="ID"><code>secure-fields/laravel</code></td>
+              <td data-label-es="Estado" data-label-en="Status">
+                <span data-lang="es">Planificado; depende del núcleo PHP — <a href="../packages/laravel/README.md">README</a></span>
+                <span data-lang="en" hidden>Planned; depends on PHP core — <a href="../packages/laravel/README.md">README</a></span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p data-lang="es">API <em>conceptual</em> (no implementada):</p>
       <p data-lang="en" hidden><em>Conceptual</em> API (not implemented):</p>
       <pre>// JavaScript (conceptual)
@@ -211,53 +217,59 @@ $secureFields->decrypt($payload);</pre>
       <h2 data-lang="en" hidden>Roadmap</h2>
       <p data-lang="es">Sin fechas comprometidas. Decisiones criptográficas <strong>PROPUESTAS</strong> hasta completar revisión de seguridad. <a href="../ROADMAP.md">ROADMAP.md</a></p>
       <p data-lang="en" hidden>No committed dates. Cryptographic decisions remain <strong>PROPOSED</strong> until security review. <a href="../ROADMAP.md">ROADMAP.md</a></p>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col" data-lang="es">Versión</th>
-            <th scope="col" data-lang="en" hidden>Version</th>
-            <th scope="col" data-lang="es">Alcance</th>
-            <th scope="col" data-lang="en" hidden>Scope</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>0.1.0</td>
-            <td>
-              <span data-lang="es">Fundamentos del protocolo (en progreso; borradores en <code>specification/</code>)</span>
-              <span data-lang="en" hidden>Protocol foundation (in progress; drafts in <code>specification/</code>)</span>
-            </td>
-          </tr>
-          <tr>
-            <td>0.2.0</td>
-            <td>
-              <span data-lang="es">Núcleo PHP independiente de Laravel</span>
-              <span data-lang="en" hidden>PHP core independent of Laravel</span>
-            </td>
-          </tr>
-          <tr>
-            <td>0.3.0</td>
-            <td>
-              <span data-lang="es">SDK JavaScript independiente de frameworks</span>
-              <span data-lang="en" hidden>JavaScript SDK independent of frameworks</span>
-            </td>
-          </tr>
-          <tr>
-            <td>0.4.0</td>
-            <td>
-              <span data-lang="es">Integración Laravel sobre el núcleo PHP</span>
-              <span data-lang="en" hidden>Laravel integration on PHP core</span>
-            </td>
-          </tr>
-          <tr>
-            <td>1.0.0</td>
-            <td>
-              <span data-lang="es">Interoperabilidad, documentación, auditoría independiente, protocolo estable</span>
-              <span data-lang="en" hidden>Interoperability, documentation, independent security review, stable protocol</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap table-stack">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span data-lang="es">Versión</span>
+                <span data-lang="en" hidden>Version</span>
+              </th>
+              <th scope="col">
+                <span data-lang="es">Alcance</span>
+                <span data-lang="en" hidden>Scope</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label-es="Versión" data-label-en="Version">0.1.0</td>
+              <td data-label-es="Alcance" data-label-en="Scope">
+                <span data-lang="es">Fundamentos del protocolo (en progreso; borradores en <code>specification/</code>)</span>
+                <span data-lang="en" hidden>Protocol foundation (in progress; drafts in <code>specification/</code>)</span>
+              </td>
+            </tr>
+            <tr>
+              <td data-label-es="Versión" data-label-en="Version">0.2.0</td>
+              <td data-label-es="Alcance" data-label-en="Scope">
+                <span data-lang="es">Núcleo PHP independiente de Laravel</span>
+                <span data-lang="en" hidden>PHP core independent of Laravel</span>
+              </td>
+            </tr>
+            <tr>
+              <td data-label-es="Versión" data-label-en="Version">0.3.0</td>
+              <td data-label-es="Alcance" data-label-en="Scope">
+                <span data-lang="es">SDK JavaScript independiente de frameworks</span>
+                <span data-lang="en" hidden>JavaScript SDK independent of frameworks</span>
+              </td>
+            </tr>
+            <tr>
+              <td data-label-es="Versión" data-label-en="Version">0.4.0</td>
+              <td data-label-es="Alcance" data-label-en="Scope">
+                <span data-lang="es">Integración Laravel sobre el núcleo PHP</span>
+                <span data-lang="en" hidden>Laravel integration on PHP core</span>
+              </td>
+            </tr>
+            <tr>
+              <td data-label-es="Versión" data-label-en="Version">1.0.0</td>
+              <td data-label-es="Alcance" data-label-en="Scope">
+                <span data-lang="es">Interoperabilidad, documentación, auditoría independiente, protocolo estable</span>
+                <span data-lang="en" hidden>Interoperability, documentation, independent security review, stable protocol</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="contributing" aria-labelledby="contrib-doc-heading">
