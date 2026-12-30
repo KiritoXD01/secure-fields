@@ -17,8 +17,8 @@ final class KeyPair
     private function __construct(
         public readonly string $keyId,
         private readonly string $publicKey,
-        private string $secretKey,
-        private string $keypair,
+        private ?string $secretKey,
+        private ?string $keypair,
         private bool $retired = false,
     ) {
     }
@@ -75,12 +75,12 @@ final class KeyPair
 
     public function secretKeyBytes(): string
     {
-        return $this->secretKey;
+        return $this->secretKey ?? '';
     }
 
     public function keypairBytes(): string
     {
-        return $this->keypair;
+        return $this->keypair ?? '';
     }
 
     public function isRetired(): bool
@@ -115,17 +115,19 @@ final class KeyPair
      */
     public function exportKeypairBase64(): string
     {
-        return Base64::encode($this->keypair);
+        return Base64::encode($this->keypair ?? '');
     }
 
     public function wipe(): void
     {
-        $secretKey = $this->secretKey;
-        $keypair = $this->keypair;
-        sodium_memzero($secretKey);
-        sodium_memzero($keypair);
-        $this->secretKey = '';
-        $this->keypair = '';
+        if ($this->secretKey !== null) {
+            sodium_memzero($this->secretKey);
+        }
+        if ($this->keypair !== null) {
+            sodium_memzero($this->keypair);
+        }
+        $this->secretKey = null;
+        $this->keypair = null;
     }
 
     /**

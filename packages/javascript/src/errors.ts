@@ -1,12 +1,33 @@
 export class InvalidPayloadError extends Error {
-  readonly failureClass: string;
-  readonly clientStatus = 400;
-  readonly clientBody = '{"error":"invalid_payload"}';
+  declare readonly failureClass: string;
+  declare readonly clientStatus: number;
+  declare readonly clientBody: string;
 
   constructor(failureClass = 'invalid_payload') {
     super('invalid_payload');
     this.name = 'InvalidPayloadError';
-    this.failureClass = failureClass;
+    Object.defineProperty(this, 'failureClass', {
+      value: failureClass,
+      enumerable: false,
+      writable: false,
+      configurable: false,
+    });
+    Object.defineProperty(this, 'clientStatus', {
+      value: 400,
+      enumerable: false,
+      writable: false,
+      configurable: false,
+    });
+    Object.defineProperty(this, 'clientBody', {
+      value: '{"error":"invalid_payload"}',
+      enumerable: false,
+      writable: false,
+      configurable: false,
+    });
+  }
+
+  toJSON(): { error: 'invalid_payload' } {
+    return { error: 'invalid_payload' };
   }
 }
 

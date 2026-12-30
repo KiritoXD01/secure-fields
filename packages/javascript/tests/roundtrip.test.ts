@@ -72,6 +72,34 @@ describe('javascript encrypt and decrypt', () => {
     expect(replayed.value).toBe('fake-account-0001');
   });
 
+  it('does not serialize failureClass in JSON.stringify', async () => {
+    const keys = await generateServerKeyPair('key_01');
+    try {
+      await decryptPayload(
+        JSON.stringify({
+          version: '2',
+          algorithm: 'crypto_box_seal',
+          key_id: 'key_01',
+          ciphertext: 'YQ==',
+        }),
+        {
+          expectedField: 'account_number',
+          expectedPurpose: 'checkout.account',
+          keys: [{ keyId: keys.keyId, publicKey: keys.publicKey, secretKey: keys.secretKey }],
+        },
+      );
+      throw new Error('expected invalid payload');
+    } catch (error) {
+      expect(error).toBeInstanceOf(InvalidPayloadError);
+      const payloadError = error as InvalidPayloadError;
+      expect(payloadError.failureClass).toBe('unknown_version');
+      const serialized = JSON.stringify(payloadError);
+      expect(serialized).toBe('{"error":"invalid_payload"}');
+      expect(serialized).not.toContain('failureClass');
+      expect(serialized).not.toContain('unknown_version');
+    }
+  });
+
   it('rejects unknown versions', async () => {
     const keys = await generateServerKeyPair('key_01');
     await expect(

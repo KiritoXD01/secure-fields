@@ -142,4 +142,17 @@ final class EncryptDecryptTest extends TestCase
         self::assertSame(44, strlen($metadata['public_key']));
         self::assertStringNotContainsString($keyPair->exportKeypairBase64(), json_encode($metadata, JSON_THROW_ON_ERROR));
     }
+
+    public function testWipeDropsSecretKeyMaterialWithoutExposingIt(): void
+    {
+        $keyPair = KeyPair::generate('key_01');
+        self::assertSame(32, strlen($keyPair->secretKeyBytes()));
+        self::assertSame(64, strlen($keyPair->keypairBytes()));
+
+        $keyPair->wipe();
+
+        self::assertSame('', $keyPair->secretKeyBytes());
+        self::assertSame('', $keyPair->keypairBytes());
+        self::assertSame('[redacted]', $keyPair->__debugInfo()['secret']);
+    }
 }
