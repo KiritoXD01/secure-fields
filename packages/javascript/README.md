@@ -1,61 +1,115 @@
 # @secure-fields/javascript
 
-Status: planned, not implemented, and not released.
+Status: **experimental implementation in this repository**. The package is not released, not independently reviewed, and not production-ready.
 
-This directory is reserved for the JavaScript SDK. It currently contains no library code, npm manifest, or cryptographic implementation.
+This directory contains the framework-agnostic JavaScript/TypeScript SDK. Browser code encrypts selected fields. Node/backend code can decrypt. The default entry point does not include decryption.
 
-## Intended role
+## Role
 
-The JavaScript SDK will:
+The JavaScript SDK:
 
-- retrieve the backend public key
-- encrypt selected form fields in the browser
-- work independently of frontend frameworks
-- fail closed when encryption fails
-- avoid submitting plaintext for protected fields after a failure
+- retrieves and parses temporary public-key metadata
+- builds the inner envelope and encrypts selected fields with libsodium.js
+- can attach to ordinary HTML forms without a frontend framework
+- fails closed when encryption fails
+- refuses to encrypt a value that already looks like a Secure Fields payload
+- decrypts payloads in Node when the backend private key is available
 
-Proposed package identifier: `@secure-fields/javascript`
+Package identifier: `@secure-fields/javascript`
 
-This name is a proposal. It is not a claim that the package is registered.
+This name is a repository identifier. It is not a claim that the package is published.
 
-## Conceptual API
+## Browser encryption
 
-The following API is a design target only. It does not work yet.
+The application must supply `purpose`. The SDK does not invent a default purpose.
 
 ```javascript
-const secureFields = new SecureFields({
-    publicKeyUrl: '/secure-fields/public-key'
+import {
+  fetchPublicKeyMetadata,
+  encryptFieldToJson,
+  attachFormEncryption,
+} from '@secure-fields/javascript';
+
+const metadata = await fetchPublicKeyMetadata('/secure-fields/public-key');
+
+const payload = await encryptFieldToJson('fake-account-0001', {
+  field: 'account_number',
+  purpose: 'checkout.account',
+  metadata,
 });
 
-await secureFields.attach('#payment-form');
+const form = document.querySelector('#checkout-form');
+attachFormEncryption(form, {
+  purpose: 'checkout.account',
+  metadata,
+  representation: 'form-urlencoded',
+});
 ```
 
 ```html
-<input
-    type="text"
-    name="card_number"
-    data-secure-field
->
+<form id="checkout-form" method="post">
+  <input type="text" name="username" />
+  <input type="text" name="account_number" data-secure-field />
+</form>
 ```
 
-Payment-card examples, if used later, must state that this library does not create PCI DSS compliance and that CVV must not be stored after authorization, even encrypted.
+The SDK encrypts at submit time, not when the page loads. For `application/x-www-form-urlencoded`, a protected field is replaced with the serialized outer JSON payload. For `application/json`, pass `representation: 'json'` and handle the encrypted object in `onEncryptedJson`. If encryption fails, the form is not submitted and the original sensitive value is not sent as a fallback.
 
-## Future SDK considerations
+HTTPS remains mandatory. Client-side encryption does not protect against XSS or malicious JavaScript.
 
-- Preserve original form behavior
-- Avoid accidental double encryption
-- Handle dynamic form fields
-- Handle failed encryption
-- Avoid sensitive data in logs
-- Support multiple public keys
-- Prevent plaintext submission when encryption fails
+## Node decryption
 
-## Requirements when implementation begins
+Decryption lives on the `@secure-fields/javascript/server` entry point. Do not ship private keys or this entry point to the browser.
 
-- Modern ECMAScript
-- TypeScript support
-- libsodium.js, not custom cryptography
-- ESLint, Prettier, and Vitest
-- No private keys in frontend code
+```javascript
+import { decryptPayload } from '@secure-fields/javascript/server';
 
-See [`specification/`](../../specification/) for the proposed protocol.
+const decrypted = await decryptPayload(payloadJson, {
+  expectedField: 'account_number',
+  expectedPurpose: 'checkout.account',
+  keys: [{ keyId: 'key_01', publicKey, secretKey }],
+});
+```
+
+`publicKey` and `secretKey` are raw `Uint8Array` values. Load them from backend secret storage. Do not put them in frontend bundles, logs, or examples.
+
+## Public-key metadata
+
+CQ-20 remains open. The SDK currently accepts this temporary document:
+
+```json
+{
+  "version": "1",
+  "algorithm": "crypto_box_seal",
+  "key_id": "key_01",
+  "public_key": "BASE64_ENCODED_PUBLIC_KEY"
+}
+```
+
+Fetching the document over HTTPS trusts the page origin. The SDK does not pin keys or verify out-of-band fingerprints.
+
+## Security limits
+
+Encryption uses libsodium.js `crypto_box_seal`. The SDK does not implement custom cryptography. Version `"1"` uses standard Base64 with padding, not the libsodium.js default Base64 variant.
+
+This implementation does **not** provide:
+
+- replay safety
+- origin binding
+- sender authentication
+- PCI DSS compliance
+- production readiness
+
+Temporary expiry (`exp = iat + 300`) is freshness metadata. It is not replay detection.
+
+## Development
+
+```bash
+npm install
+npm test
+npm run lint
+npm run format
+npm run build
+```
+
+See [`specification/`](../../specification/) for the experimental protocol.
