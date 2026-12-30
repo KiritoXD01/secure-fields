@@ -1,20 +1,28 @@
 # Interoperability tests
 
-Status: planned, not implemented.
+Status: experimental suite present. These tests are not an independent security review and do not make Secure Fields production-ready.
 
-This directory will contain tests that prove language implementations speak the same protocol.
+This directory proves that the experimental PHP and JavaScript implementations can encrypt in one language and decrypt in the other.
 
-No interoperability suite is present yet.
+## What the suite covers
 
-When implementations exist, these tests should cover at least:
-
-- PHP decryption of JavaScript sealed-box payloads
-- matching Base64 encoding of public keys and ciphertext
-- inner and outer envelope validation
-- rejection of unknown versions and algorithms
-- rejection of `key_id` mismatches
+- PHP decryption of JavaScript `crypto_box_seal` payloads
+- JavaScript decryption of PHP `crypto_box_seal` payloads
+- matching standard Base64 public keys and ciphertext
 - rejection of field or purpose mismatches
-- rejection of expired or replayed payloads according to the accepted policy
-- failure without plaintext fallback
+- generic failure without plaintext fallback
 
-Tests must use generated test keys and fake field values only.
+The suite generates a temporary test key pair at runtime and uses fake field values only. Private keys are written only to a temporary directory and deleted afterwards.
+
+Replay rejection is not claimed. Temporary expiry checks exist in the packages, but a captured payload can still be replayed until expiry plus skew.
+
+## Run
+
+Install both packages, build the JavaScript SDK, then run:
+
+```bash
+composer install --working-dir=packages/php
+npm ci --prefix packages/javascript
+npm run build --prefix packages/javascript
+tests/interoperability/run.sh
+```
