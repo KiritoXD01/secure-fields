@@ -24,7 +24,7 @@ Links to specification and package Markdown files point to GitHub so they work b
 
 ## GitHub Pages
 
-The workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) publishes this directory to GitHub Pages. The first successful run also requests Pages enablement (`enablement: true` on `actions/configure-pages`). If that request is denied, a repository admin must set **Settings → Pages → Source** to **GitHub Actions**.
+The workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) publishes this directory to GitHub Pages. Pages is enabled with **GitHub Actions** as the source. The workflow still requests enablement on first run if needed.
 
 Expected project URL after Pages is enabled and the workflow succeeds:
 
