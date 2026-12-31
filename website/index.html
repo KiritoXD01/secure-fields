@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="Secure Fields" data-title-en="Secure Fields">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Secure Fields — cifrado de campos de formulario en el cliente para aplicaciones web. Proyecto experimental, no auditado.">
+  <title>Secure Fields</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-lang="es">Saltar al contenido</a>
+  <a class="skip-link" href="#main" data-lang="en" hidden>Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>Secure Fields</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main">
+        <a href="index.html" aria-current="page" data-lang="es">Inicio</a>
+        <a href="index.html" aria-current="page" data-lang="en" hidden>Home</a>
+        <a href="docs.html" data-lang="es">Documentación</a>
+        <a href="docs.html" data-lang="en" hidden>Documentation</a>
+        <a href="https://github.com/KiritoXD01/secure-fields" rel="noopener noreferrer">GitHub</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-set="es" aria-pressed="true">ES</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div data-lang="es">
+        <h1>Protege datos sensibles antes de que salgan del navegador</h1>
+        <p class="lead">Secure Fields es una solución de código abierto e independiente del lenguaje para cifrar campos de formulario en el cliente y descifrarlos en el backend con criptografía de clave pública.</p>
+      </div>
+      <div data-lang="en" hidden>
+        <h1>Protect sensitive data before it leaves the browser</h1>
+        <p class="lead">Secure Fields is an open-source, language-agnostic field-level encryption solution for web applications. It encrypts selected form fields on the client and decrypts them on the backend using public-key cryptography.</p>
+      </div>
+
+      <div class="banner" data-lang="es" role="note">
+        <strong>Estado experimental:</strong> el proyecto no ha pasado por una auditoría de seguridad independiente. Los paquetes <em>no están publicados</em>. No uses Secure Fields para proteger datos de producción.
+      </div>
+      <div class="banner" data-lang="en" hidden role="note">
+        <strong>Experimental status:</strong> this project has not completed an independent security audit. Packages are <em>not released</em>. Do not use Secure Fields to protect production data.
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="docs.html" data-lang="es">Ver documentación</a>
+        <a class="btn btn-primary" href="docs.html" data-lang="en" hidden>Read documentation</a>
+        <a class="btn btn-secondary" href="https://github.com/KiritoXD01/secure-fields" rel="noopener noreferrer" data-lang="es">Repositorio en GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/KiritoXD01/secure-fields" rel="noopener noreferrer" data-lang="en" hidden>GitHub repository</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="what-heading">
+      <h2 id="what-heading" data-lang="es">Qué es</h2>
+      <h2 id="what-heading-en" data-lang="en" hidden>What it is</h2>
+      <div data-lang="es">
+        <p>Secure Fields permite que valores seleccionados de un formulario se cifren en el navegador con la clave pública del backend. La clave privada permanece solo en infraestructura de backend de confianza. Tras descifrar, la aplicación valida los valores como entrada no confiable.</p>
+        <p>El protocolo está pensado para ser independiente de lenguajes y frameworks. La primera implementación de backend planificada es PHP; la de frontend, JavaScript; y un paquete dedicado para Laravel.</p>
+        <p>Licencia: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/LICENSE">MIT</a>.</p>
+      </div>
+      <div data-lang="en" hidden>
+        <p>Secure Fields lets selected form values be encrypted in the browser with a backend public key. The matching private key stays on trusted backend infrastructure. The backend decrypts received values and applies normal application validation.</p>
+        <p>The protocol is intended to stay independent of languages and frameworks. PHP is the first planned backend; JavaScript the first planned frontend; Laravel support is planned as a dedicated integration package.</p>
+        <p>License: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/LICENSE">MIT</a>.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="problem-heading">
+      <h2 id="problem-heading" data-lang="es">El problema</h2>
+      <h2 id="problem-heading-en" data-lang="en" hidden>The problem</h2>
+      <div data-lang="es">
+        <p>Las aplicaciones web suelen enviar valores de formulario sensibles como campos normales. TLS protege el tránsito hasta el terminador TLS, pero el texto plano puede seguir apareciendo en:</p>
+        <ul>
+          <li>registros de aplicación e informes de error</li>
+          <li>logs de proxy inverso o balanceadores</li>
+          <li>sistemas intermedios que terminan TLS</li>
+          <li>salida de depuración accidental</li>
+        </ul>
+        <p>El cifrado a nivel de campo puede reducir la exposición de valores seleccionados después de que salen del navegador y antes de que el backend de confianza los descifre. Es <strong>defensa en profundidad</strong>; no sustituye HTTPS, autenticación, autorización, validación de entrada ni gestión segura de claves.</p>
+      </div>
+      <div data-lang="en" hidden>
+        <p>Web apps often send sensitive form values as ordinary request fields. TLS protects data in transit to the TLS terminator, but plaintext can still appear in application logs, reverse-proxy logs, intermediary systems that terminate TLS, and accidental debug output.</p>
+        <p>Field-level encryption can reduce exposure of selected values after they leave the browser and before trusted backend code decrypts them. It is <strong>defense in depth</strong>—not a replacement for HTTPS, authentication, authorization, input validation, or secure key management.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-heading">
+      <h2 id="how-heading" data-lang="es">Cómo funciona</h2>
+      <h2 id="how-heading-en" data-lang="en" hidden>How it works</h2>
+      <ol class="steps" data-lang="es">
+        <li>El backend genera un par de claves y mantiene la clave privada en secreto.</li>
+        <li>El frontend obtiene la clave pública correspondiente.</li>
+        <li>El frontend cifra los valores de los campos seleccionados en el navegador.</li>
+        <li>El navegador envía texto cifrado, no el texto plano original, para esos campos.</li>
+        <li>El backend descifra la carga con la clave privada.</li>
+        <li>La aplicación valida y procesa los valores recuperados como entrada no confiable.</li>
+      </ol>
+      <ol class="steps" data-lang="en" hidden>
+        <li>The backend generates a key pair and keeps the private key secret.</li>
+        <li>The frontend obtains the corresponding public key.</li>
+        <li>The frontend encrypts selected field values in the browser.</li>
+        <li>The browser submits ciphertext, not the original plaintext, for those fields.</li>
+        <li>The backend decrypts the payload with the private key.</li>
+        <li>The application validates and processes recovered values as untrusted input.</li>
+      </ol>
+      <p data-lang="es"><strong>HTTPS sigue siendo obligatorio.</strong> El cifrado en el cliente no sustituye la seguridad del transporte.</p>
+      <p data-lang="en" hidden><strong>HTTPS remains mandatory.</strong> Client-side encryption is not a substitute for transport security.</p>
+    </section>
+
+    <section aria-labelledby="packages-heading">
+      <h2 id="packages-heading" data-lang="es">Paquetes planificados</h2>
+      <h2 id="packages-heading-en" data-lang="en" hidden>Planned packages</h2>
+      <div class="card-grid cols-3">
+        <article class="card">
+          <p class="status">planned / not released</p>
+          <h3>secure-fields/php</h3>
+          <p data-lang="es">Núcleo PHP (<code>SecureFields\</code>). Sin código de biblioteca hoy.</p>
+          <p data-lang="en" hidden>PHP core (<code>SecureFields\</code>). No library code yet.</p>
+        </article>
+        <article class="card">
+          <p class="status">planned / not released</p>
+          <h3>@secure-fields/javascript</h3>
+          <p data-lang="es">SDK JavaScript para el navegador. Sin implementación hoy.</p>
+          <p data-lang="en" hidden>Browser JavaScript SDK. Not implemented yet.</p>
+        </article>
+        <article class="card">
+          <p class="status">planned / not released</p>
+          <h3>secure-fields/laravel</h3>
+          <p data-lang="es">Integración Laravel sobre el núcleo PHP. Sin implementación hoy.</p>
+          <p data-lang="en" hidden>Laravel integration on the PHP core. Not implemented yet.</p>
+        </article>
+      </div>
+      <p data-lang="es">No hay paquetes instalables de Composer o npm en este repositorio. Los identificadores son propuestas, no nombres registrados.</p>
+      <p data-lang="en" hidden>No installable Composer or npm packages exist in this repository. Identifiers are proposed names, not registration claims.</p>
+    </section>
+
+    <section aria-labelledby="security-heading">
+      <h2 id="security-heading" data-lang="es">Principios de seguridad y límites</h2>
+      <h2 id="security-heading-en" data-lang="en" hidden>Security principles and limits</h2>
+      <div data-lang="es">
+        <ul>
+          <li>La seguridad tiene prioridad sobre la comodidad del desarrollador.</li>
+          <li>No se implementan algoritmos propios; se requieren bibliotecas establecidas.</li>
+          <li>La clave privada del backend <strong>nunca</strong> se envía al navegador.</li>
+          <li>Un descifrado correcto <strong>no autentica</strong> al remitente; cualquiera con la clave pública puede generar texto cifrado.</li>
+        </ul>
+        <p>Este proyecto <strong>no</strong> protege contra: JavaScript malicioso o XSS, extensiones del navegador comprometidas, backend comprometido, robo de la clave privada ni un usuario que inspeccione su propio navegador.</p>
+        <p>Datos de tarjeta: no crea cumplimiento PCI DSS por sí solo. Si el backend posee la clave privada puede descifrar el PAN; el CVV/CVC/CID no debe almacenarse tras la autorización, ni siquiera cifrado.</p>
+        <p>Diseño criptográfico: estado <strong>PROPUESTO</strong>, no final. Para la versión de protocolo <code>"1"</code>, <code>crypto_box_seal</code> (libsodium sealed boxes) es candidato <strong>experimental</strong>, no una decisión congelada.</p>
+        <p>Detalle: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a></p>
+      </div>
+      <div data-lang="en" hidden>
+        <ul>
+          <li>Security takes precedence over developer convenience.</li>
+          <li>No custom cryptography—established libraries are required.</li>
+          <li>The backend private key <strong>never</strong> ships to the browser.</li>
+          <li>Successful decryption does <strong>not</strong> authenticate the sender; anyone with the public key can produce ciphertext.</li>
+        </ul>
+        <p>This project does <strong>not</strong> protect against malicious JavaScript or XSS, compromised browser extensions, a compromised backend, private key theft, or a user inspecting their own browser.</p>
+        <p>Payment cards: does not create PCI DSS compliance on its own. If the backend holds the private key it can decrypt a PAN; CVV/CVC/CID must not be stored after authorization, even encrypted.</p>
+        <p>Cryptographic design: <strong>PROPOSED</strong>, not final. For protocol version <code>"1"</code>, <code>crypto_box_seal</code> (libsodium sealed boxes) is an <strong>experimental</strong> candidate, not a frozen decision.</p>
+        <p>Details: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="status-heading">
+      <h2 id="status-heading" data-lang="es">Estado actual</h2>
+      <h2 id="status-heading-en" data-lang="en" hidden>Current status</h2>
+      <div data-lang="es">
+        <ul>
+          <li>Borradores de protocolo, ADRs y marcadores de posición para paquetes.</li>
+          <li>Sin SDK PHP, JavaScript ni Laravel implementado.</li>
+          <li>Sin paquete publicado ni revisión de seguridad independiente.</li>
+        </ul>
+        <p>Ruta prevista (sin fechas comprometidas): 0.1.0 fundamentos del protocolo (en progreso) → 0.2.0 núcleo PHP → 0.3.0 SDK JS → 0.4.0 Laravel → 1.0.0 estable con interoperabilidad, documentación y auditoría.</p>
+        <p><a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Documentación del sitio</a></p>
+      </div>
+      <div data-lang="en" hidden>
+        <ul>
+          <li>Protocol drafts, ADRs, and placeholders for planned packages.</li>
+          <li>No PHP, JavaScript, or Laravel SDK implemented.</li>
+          <li>No published package or independent security review.</li>
+        </ul>
+        <p>Planned stages (no committed dates): 0.1.0 protocol foundation (in progress) → 0.2.0 PHP core → 0.3.0 JS SDK → 0.4.0 Laravel → 1.0.0 stable with interoperability, documentation, and security review.</p>
+        <p><a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Site documentation</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="contrib-heading">
+      <h2 id="contrib-heading" data-lang="es">Contribuir e informes de seguridad</h2>
+      <h2 id="contrib-heading-en" data-lang="en" hidden>Contribute and security reports</h2>
+      <p data-lang="es">Las contribuciones son bienvenidas, especialmente revisión del protocolo y el modelo de amenazas. Lee <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> antes de abrir un pull request.</p>
+      <p data-lang="en" hidden>Contributions are welcome, especially protocol and threat-model review. Read <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> before opening a pull request.</p>
+      <p data-lang="es">Vulnerabilidades sospechosas: informe privado según <a href="https://github.com/KiritoXD01/secure-fields/blob/master/SECURITY.md">SECURITY.md</a>. No abras un issue público para un informe de seguridad.</p>
+      <p data-lang="en" hidden>Suspected vulnerabilities: report privately per <a href="https://github.com/KiritoXD01/secure-fields/blob/master/SECURITY.md">SECURITY.md</a>. Do not open a public issue for a security report.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-lang="es">Secure Fields · MIT · Proyecto experimental</p>
+    <p data-lang="en" hidden>Secure Fields · MIT · Experimental project</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+</body>
+</html>

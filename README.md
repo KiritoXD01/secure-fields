@@ -89,6 +89,8 @@ The repository currently contains protocol drafts, architecture decision records
 - No independent security review has been completed.
 - PHP 8.3 remains the backend baseline.
 
+A static bilingual site lives in [`website/`](website/). GitHub Pages publishes that directory after the Pages workflow succeeds; the expected URL is `https://kiritoxd01.github.io/secure-fields/`. The site summarizes this repository; packages remain unreleased.
+
 Read the specification before proposing implementation work:
 
 - [specification/PROTOCOL.md](specification/PROTOCOL.md)
