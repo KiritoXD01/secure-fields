@@ -91,6 +91,8 @@ The repository currently contains protocol drafts, architecture decision records
 
 A static bilingual site lives in [`website/`](website/) and is published at `https://kiritoxd01.github.io/secure-fields/`. The site summarizes this repository; packages remain unreleased.
 
+A local client-server example lives in [`examples/client-server/`](examples/client-server/). It encrypts a selected field in the browser and decrypts it with the experimental PHP core. GitHub Pages cannot run that server or decrypt payloads. Follow the example README to run it on your machine.
+
 Read the specification before proposing implementation work:
 
 - [specification/PROTOCOL.md](specification/PROTOCOL.md)

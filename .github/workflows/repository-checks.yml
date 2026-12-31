@@ -119,6 +119,10 @@ jobs:
       - name: Check PSR-12
         run: composer cs
 
+      - name: Run client-server example tests
+        working-directory: .
+        run: packages/php/vendor/bin/phpunit -c examples/client-server/phpunit.xml.dist
+
   javascript:
     name: JavaScript SDK
     runs-on: ubuntu-latest

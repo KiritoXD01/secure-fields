@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" data-title-es="Ejemplo cliente-servidor · Secure Fields" data-title-en="Client-server example · Secure Fields">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ejemplo local experimental de Secure Fields. Los paquetes no están publicados.">
+  <title>Ejemplo cliente-servidor · Secure Fields</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="example.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "@secure-fields/javascript": "/vendor/secure-fields/index.js",
+        "libsodium-wrappers": "/vendor/libsodium-wrappers/dist/modules-esm/libsodium-wrappers.mjs",
+        "libsodium": "/vendor/libsodium/dist/modules-esm/libsodium.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">Secure Fields</div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-set="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <h1 data-lang="es">Ejemplo local cliente-servidor</h1>
+    <h1 data-lang="en" hidden>Local client-server example</h1>
+    <p class="lead" data-lang="es">El navegador cifra un campo con la clave pública del backend. El servidor local descifra ese campo con la clave privada. Esta página debe ejecutarse en tu máquina; GitHub Pages no puede descifrar.</p>
+    <p class="lead" data-lang="en" hidden>The browser encrypts one field with the backend public key. The local server decrypts that field with the private key. Run this page on your machine; GitHub Pages cannot decrypt.</p>
+
+    <div class="banner" data-lang="es" role="note">
+      <strong>Experimental y no publicado.</strong> Los paquetes <code>@secure-fields/javascript</code> y <code>secure-fields/php</code> no están auditados ni publicados. Este ejemplo no está listo para producción y no afirma seguridad frente a replay, enlace de origen ni cumplimiento PCI DSS. Usa solo valores ficticios.
+    </div>
+    <div class="banner" data-lang="en" hidden role="note">
+      <strong>Experimental and unpublished.</strong> The <code>@secure-fields/javascript</code> and <code>secure-fields/php</code> packages are not audited or released. This example is not production-ready and does not claim replay safety, origin binding, or PCI DSS compliance. Use fake values only.
+    </div>
+
+    <p data-lang="es">El campo <code>note</code> viaja en claro. El campo <code>account_number</code> se cifra en el navegador. La clave privada permanece en <code>examples/client-server/private/</code> y no se envía a esta página.</p>
+    <p data-lang="en" hidden>The <code>note</code> field travels in plaintext. The <code>account_number</code> field is encrypted in the browser. The private key stays in <code>examples/client-server/private/</code> and is never sent to this page.</p>
+
+    <section class="panel" aria-labelledby="pubkey-heading">
+      <h2 id="pubkey-heading" data-lang="es">1. Clave pública del servidor</h2>
+      <h2 data-lang="en" hidden>1. Server public key</h2>
+      <p class="muted" data-lang="es">Documento temporal de metadatos. CQ-20 sigue abierto.</p>
+      <p class="muted" data-lang="en" hidden>Temporary metadata document. CQ-20 remains open.</p>
+      <pre id="public-key">…</pre>
+    </section>
+
+    <form id="demo-form">
+      <h2 data-lang="es">2. Formulario</h2>
+      <h2 data-lang="en" hidden>2. Form</h2>
+      <label for="note" data-lang="es">Nota (sin cifrar)</label>
+      <label for="note" data-lang="en" hidden>Note (not encrypted)</label>
+      <input id="note" name="note" type="text" value="demo-note" autocomplete="off">
+
+      <label for="account_number" data-lang="es">Identificador ficticio (cifrado)</label>
+      <label for="account_number" data-lang="en" hidden>Fake identifier (encrypted)</label>
+      <input id="account_number" name="account_number" type="text" value="fake-account-0001" data-secure-field autocomplete="off">
+      <p class="hint" data-lang="es">Tras adjuntar el SDK, el control visible no se envía. El campo nombrado lleva ciphertext.</p>
+      <p class="hint" data-lang="en" hidden>After the SDK attaches, the visible control is not submitted. The named field carries ciphertext.</p>
+
+      <button id="submit-button" type="submit" data-label-es="Cifrar y enviar" data-label-en="Encrypt and submit" disabled>Cifrar y enviar</button>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section class="panel" aria-labelledby="sent-heading">
+      <h2 id="sent-heading" data-lang="es">3. Lo que envía el navegador</h2>
+      <h2 data-lang="en" hidden>3. What the browser sends</h2>
+      <p class="muted" data-lang="es">Cuerpo JSON de la petición. <code>note</code> queda en claro. <code>account_number</code> es el payload cifrado.</p>
+      <p class="muted" data-lang="en" hidden>JSON request body. <code>note</code> stays plaintext. <code>account_number</code> is the encrypted payload.</p>
+      <pre id="browser-sent">—</pre>
+    </section>
+
+    <section class="panel" aria-labelledby="recovered-heading">
+      <h2 id="recovered-heading" data-lang="es">4. Lo que recupera el servidor</h2>
+      <h2 data-lang="en" hidden>4. What the server recovers</h2>
+      <p class="muted" data-lang="es">El servidor descifra con la clave privada y trata el valor como entrada no confiable.</p>
+      <p class="muted" data-lang="en" hidden>The server decrypts with the private key and treats the value as untrusted input.</p>
+      <pre id="server-recovered">—</pre>
+    </section>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

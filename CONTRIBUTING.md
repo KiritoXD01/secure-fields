@@ -29,6 +29,7 @@ npm run lint --prefix packages/javascript
 npm run format --prefix packages/javascript
 npm run build --prefix packages/javascript
 tests/interoperability/run.sh
+packages/php/vendor/bin/phpunit -c examples/client-server/phpunit.xml.dist
 ```
 
 Do not commit secrets, private keys, `.env` files, or real personal data. Use clearly fake fixtures in tests and examples.
