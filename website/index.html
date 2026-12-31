@@ -98,7 +98,7 @@
         <li>El backend genera un par de claves y mantiene la clave privada en secreto.</li>
         <li>El frontend obtiene la clave pública correspondiente.</li>
         <li>El frontend cifra los valores de los campos seleccionados en el navegador.</li>
-        <li>El navegador envía texto cifrado, no el texto plano original, para esos campos.</li>
+        <li>El navegador envía texto cifrado, no el texto plano original, para esos campos. El SDK JavaScript experimental puede dejar ese texto cifrado en el campo nombrado del formulario.</li>
         <li>El backend descifra la carga con la clave privada.</li>
         <li>La aplicación valida y procesa los valores recuperados como entrada no confiable.</li>
       </ol>
@@ -106,7 +106,7 @@
         <li>The backend generates a key pair and keeps the private key secret.</li>
         <li>The frontend obtains the corresponding public key.</li>
         <li>The frontend encrypts selected field values in the browser.</li>
-        <li>The browser submits ciphertext, not the original plaintext, for those fields.</li>
+        <li>The browser submits ciphertext, not the original plaintext, for those fields. The experimental JavaScript SDK can keep that ciphertext in the named form field.</li>
         <li>The backend decrypts the payload with the private key.</li>
         <li>The application validates and processes recovered values as untrusted input.</li>
       </ol>

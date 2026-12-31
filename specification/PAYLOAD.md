@@ -306,7 +306,7 @@ These limits are per protected field. They are not a full HTTP request-size poli
 
 **TEMPORARY EXPERIMENTAL** defaults (CQ-08, recorded 2026-12-23). These numbers exist so validators can be written. They are not a final replay policy.
 
-Clients set `exp = iat + 300`. Clients should encrypt when the form or request is submitted, not when the page loads.
+Clients set `exp = iat + 300`. Clients should encrypt before the form or request is submitted, not merely when the page loads. An implementation may encrypt earlier so a named control can hold ciphertext, and should encrypt again at submit so `iat` and `exp` stay fresh.
 
 Servers accept a payload only when all of the following hold, using a 60-second skew. `now` is the server's Unix time in seconds.
 
