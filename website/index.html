@@ -62,12 +62,12 @@
       <h2 id="what-heading-en" data-lang="en" hidden>What it is</h2>
       <div data-lang="es">
         <p>Secure Fields permite que valores seleccionados de un formulario se cifren en el navegador con la clave pública del backend. La clave privada permanece solo en infraestructura de backend de confianza. Tras descifrar, la aplicación valida los valores como entrada no confiable.</p>
-        <p>El protocolo está pensado para ser independiente de lenguajes y frameworks. La primera implementación de backend planificada es PHP; la de frontend, JavaScript; y un paquete dedicado para Laravel.</p>
+        <p>El protocolo está pensado para ser independiente de lenguajes y frameworks. El núcleo PHP y el SDK JavaScript existen como implementaciones <strong>experimentales</strong> en este repositorio. Laravel sigue planificado como paquete de integración.</p>
         <p>Licencia: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/LICENSE">MIT</a>.</p>
       </div>
       <div data-lang="en" hidden>
         <p>Secure Fields lets selected form values be encrypted in the browser with a backend public key. The matching private key stays on trusted backend infrastructure. The backend decrypts received values and applies normal application validation.</p>
-        <p>The protocol is intended to stay independent of languages and frameworks. PHP is the first planned backend; JavaScript the first planned frontend; Laravel support is planned as a dedicated integration package.</p>
+        <p>The protocol is intended to stay independent of languages and frameworks. The PHP core and JavaScript SDK exist as <strong>experimental</strong> implementations in this repository. Laravel remains planned as a dedicated integration package.</p>
         <p>License: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/LICENSE">MIT</a>.</p>
       </div>
     </section>
@@ -115,20 +115,20 @@
     </section>
 
     <section aria-labelledby="packages-heading">
-      <h2 id="packages-heading" data-lang="es">Paquetes planificados</h2>
-      <h2 id="packages-heading-en" data-lang="en" hidden>Planned packages</h2>
+      <h2 id="packages-heading" data-lang="es">Paquetes</h2>
+      <h2 id="packages-heading-en" data-lang="en" hidden>Packages</h2>
       <div class="card-grid cols-3">
         <article class="card">
-          <p class="status">planned / not released</p>
+          <p class="status">experimental / not released</p>
           <h3>secure-fields/php</h3>
-          <p data-lang="es">Núcleo PHP (<code>SecureFields\</code>). Sin código de biblioteca hoy.</p>
-          <p data-lang="en" hidden>PHP core (<code>SecureFields\</code>). No library code yet.</p>
+          <p data-lang="es">Núcleo PHP (<code>SecureFields\</code>) en el repositorio. No publicado. No apto para producción.</p>
+          <p data-lang="en" hidden>PHP core (<code>SecureFields\</code>) in this repository. Unreleased. Not production-ready.</p>
         </article>
         <article class="card">
-          <p class="status">planned / not released</p>
+          <p class="status">experimental / not released</p>
           <h3>@secure-fields/javascript</h3>
-          <p data-lang="es">SDK JavaScript para el navegador. Sin implementación hoy.</p>
-          <p data-lang="en" hidden>Browser JavaScript SDK. Not implemented yet.</p>
+          <p data-lang="es">SDK JavaScript experimental: cifra en el navegador; puede descifrar en Node. No publicado.</p>
+          <p data-lang="en" hidden>Experimental JavaScript SDK: encrypts in the browser; can decrypt in Node. Unreleased.</p>
         </article>
         <article class="card">
           <p class="status">planned / not released</p>
@@ -137,8 +137,8 @@
           <p data-lang="en" hidden>Laravel integration on the PHP core. Not implemented yet.</p>
         </article>
       </div>
-      <p data-lang="es">No hay paquetes instalables de Composer o npm en este repositorio. Los identificadores son propuestas, no nombres registrados.</p>
-      <p data-lang="en" hidden>No installable Composer or npm packages exist in this repository. Identifiers are proposed names, not registration claims.</p>
+      <p data-lang="es">No hay paquetes publicados en Composer o npm. El desarrollo local usa los directorios del repositorio. Los identificadores son nombres del repositorio, no una afirmación de registro o publicación.</p>
+      <p data-lang="en" hidden>No Composer or npm packages are published. Local development uses the package directories in this repository. Identifiers are repository names, not registration or publication claims.</p>
     </section>
 
     <section aria-labelledby="security-heading">
@@ -153,7 +153,7 @@
         </ul>
         <p>Este proyecto <strong>no</strong> protege contra: JavaScript malicioso o XSS, extensiones del navegador comprometidas, backend comprometido, robo de la clave privada ni un usuario que inspeccione su propio navegador.</p>
         <p>Datos de tarjeta: no crea cumplimiento PCI DSS por sí solo. Si el backend posee la clave privada puede descifrar el PAN; el CVV/CVC/CID no debe almacenarse tras la autorización, ni siquiera cifrado.</p>
-        <p>Diseño criptográfico: estado <strong>PROPUESTO</strong>, no final. Para la versión de protocolo <code>"1"</code>, <code>crypto_box_seal</code> (libsodium sealed boxes) es candidato <strong>experimental</strong>, no una decisión congelada.</p>
+        <p>Diseño criptográfico: <strong>experimental</strong>, no final ni auditado. La versión de protocolo <code>"1"</code> usa <code>crypto_box_seal</code> (libsodium sealed boxes). Esa decisión está registrada; no congela el protocolo ni lo hace listo para producción.</p>
         <p>Detalle: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a></p>
       </div>
       <div data-lang="en" hidden>
@@ -165,7 +165,7 @@
         </ul>
         <p>This project does <strong>not</strong> protect against malicious JavaScript or XSS, compromised browser extensions, a compromised backend, private key theft, or a user inspecting their own browser.</p>
         <p>Payment cards: does not create PCI DSS compliance on its own. If the backend holds the private key it can decrypt a PAN; CVV/CVC/CID must not be stored after authorization, even encrypted.</p>
-        <p>Cryptographic design: <strong>PROPOSED</strong>, not final. For protocol version <code>"1"</code>, <code>crypto_box_seal</code> (libsodium sealed boxes) is an <strong>experimental</strong> candidate, not a frozen decision.</p>
+        <p>Cryptographic design: <strong>experimental</strong>, not final or audited. Protocol version <code>"1"</code> uses <code>crypto_box_seal</code> (libsodium sealed boxes). That decision is recorded; it does not freeze the protocol or make it production-ready.</p>
         <p>Details: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a></p>
       </div>
     </section>
@@ -175,20 +175,20 @@
       <h2 id="status-heading-en" data-lang="en" hidden>Current status</h2>
       <div data-lang="es">
         <ul>
-          <li>Borradores de protocolo, ADRs y marcadores de posición para paquetes.</li>
-          <li>Sin SDK PHP, JavaScript ni Laravel implementado.</li>
-          <li>Sin paquete publicado ni revisión de seguridad independiente.</li>
+          <li>Borradores de protocolo, ADRs e implementaciones experimentales de PHP y JavaScript.</li>
+          <li>Laravel no está implementado. Hay pruebas experimentales de interoperabilidad PHP/JS.</li>
+          <li>Sin paquete publicado ni revisión de seguridad independiente. La versión <code>"1"</code> no afirma seguridad frente a replay, enlace de origen ni preparación para producción.</li>
         </ul>
-        <p>Ruta prevista (sin fechas comprometidas): 0.1.0 fundamentos del protocolo (en progreso) → 0.2.0 núcleo PHP → 0.3.0 SDK JS → 0.4.0 Laravel → 1.0.0 estable con interoperabilidad, documentación y auditoría.</p>
+        <p>Ruta prevista (sin fechas comprometidas): 0.1.0 fundamentos del protocolo (en progreso) → 0.2.0 núcleo PHP (implementación experimental, no publicada) → 0.3.0 SDK JS (implementación experimental, no publicada) → 0.4.0 Laravel (no implementado) → 1.0.0 estable con interoperabilidad publicada, documentación y auditoría.</p>
         <p><a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Documentación del sitio</a></p>
       </div>
       <div data-lang="en" hidden>
         <ul>
-          <li>Protocol drafts, ADRs, and placeholders for planned packages.</li>
-          <li>No PHP, JavaScript, or Laravel SDK implemented.</li>
-          <li>No published package or independent security review.</li>
+          <li>Protocol drafts, ADRs, and experimental PHP and JavaScript implementations.</li>
+          <li>Laravel is not implemented. Experimental PHP/JS interoperability tests exist.</li>
+          <li>No published package or independent security review. Version <code>"1"</code> does not claim replay safety, origin binding, or production readiness.</li>
         </ul>
-        <p>Planned stages (no committed dates): 0.1.0 protocol foundation (in progress) → 0.2.0 PHP core → 0.3.0 JS SDK → 0.4.0 Laravel → 1.0.0 stable with interoperability, documentation, and security review.</p>
+        <p>Planned stages (no committed dates): 0.1.0 protocol foundation (in progress) → 0.2.0 PHP core (experimental, unreleased) → 0.3.0 JS SDK (experimental, unreleased) → 0.4.0 Laravel (not implemented) → 1.0.0 stable with published interoperability, documentation, and security review.</p>
         <p><a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Site documentation</a></p>
       </div>
     </section>
