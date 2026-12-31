@@ -63,12 +63,12 @@
       <div data-lang="es">
         <p>Secure Fields permite que valores seleccionados de un formulario se cifren en el navegador con la clave pública del backend. La clave privada permanece solo en infraestructura de backend de confianza. Tras descifrar, la aplicación valida los valores como entrada no confiable.</p>
         <p>El protocolo está pensado para ser independiente de lenguajes y frameworks. La primera implementación de backend planificada es PHP; la de frontend, JavaScript; y un paquete dedicado para Laravel.</p>
-        <p>Licencia: <a href="../LICENSE">MIT</a>.</p>
+        <p>Licencia: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/LICENSE">MIT</a>.</p>
       </div>
       <div data-lang="en" hidden>
         <p>Secure Fields lets selected form values be encrypted in the browser with a backend public key. The matching private key stays on trusted backend infrastructure. The backend decrypts received values and applies normal application validation.</p>
         <p>The protocol is intended to stay independent of languages and frameworks. PHP is the first planned backend; JavaScript the first planned frontend; Laravel support is planned as a dedicated integration package.</p>
-        <p>License: <a href="../LICENSE">MIT</a>.</p>
+        <p>License: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/LICENSE">MIT</a>.</p>
       </div>
     </section>
 
@@ -154,7 +154,7 @@
         <p>Este proyecto <strong>no</strong> protege contra: JavaScript malicioso o XSS, extensiones del navegador comprometidas, backend comprometido, robo de la clave privada ni un usuario que inspeccione su propio navegador.</p>
         <p>Datos de tarjeta: no crea cumplimiento PCI DSS por sí solo. Si el backend posee la clave privada puede descifrar el PAN; el CVV/CVC/CID no debe almacenarse tras la autorización, ni siquiera cifrado.</p>
         <p>Diseño criptográfico: estado <strong>PROPUESTO</strong>, no final. Para la versión de protocolo <code>"1"</code>, <code>crypto_box_seal</code> (libsodium sealed boxes) es candidato <strong>experimental</strong>, no una decisión congelada.</p>
-        <p>Detalle: <a href="../specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a></p>
+        <p>Detalle: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a></p>
       </div>
       <div data-lang="en" hidden>
         <ul>
@@ -166,7 +166,7 @@
         <p>This project does <strong>not</strong> protect against malicious JavaScript or XSS, compromised browser extensions, a compromised backend, private key theft, or a user inspecting their own browser.</p>
         <p>Payment cards: does not create PCI DSS compliance on its own. If the backend holds the private key it can decrypt a PAN; CVV/CVC/CID must not be stored after authorization, even encrypted.</p>
         <p>Cryptographic design: <strong>PROPOSED</strong>, not final. For protocol version <code>"1"</code>, <code>crypto_box_seal</code> (libsodium sealed boxes) is an <strong>experimental</strong> candidate, not a frozen decision.</p>
-        <p>Details: <a href="../specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a></p>
+        <p>Details: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a></p>
       </div>
     </section>
 
@@ -180,7 +180,7 @@
           <li>Sin paquete publicado ni revisión de seguridad independiente.</li>
         </ul>
         <p>Ruta prevista (sin fechas comprometidas): 0.1.0 fundamentos del protocolo (en progreso) → 0.2.0 núcleo PHP → 0.3.0 SDK JS → 0.4.0 Laravel → 1.0.0 estable con interoperabilidad, documentación y auditoría.</p>
-        <p><a href="../ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Documentación del sitio</a></p>
+        <p><a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Documentación del sitio</a></p>
       </div>
       <div data-lang="en" hidden>
         <ul>
@@ -189,17 +189,17 @@
           <li>No published package or independent security review.</li>
         </ul>
         <p>Planned stages (no committed dates): 0.1.0 protocol foundation (in progress) → 0.2.0 PHP core → 0.3.0 JS SDK → 0.4.0 Laravel → 1.0.0 stable with interoperability, documentation, and security review.</p>
-        <p><a href="../ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Site documentation</a></p>
+        <p><a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Site documentation</a></p>
       </div>
     </section>
 
     <section aria-labelledby="contrib-heading">
       <h2 id="contrib-heading" data-lang="es">Contribuir e informes de seguridad</h2>
       <h2 id="contrib-heading-en" data-lang="en" hidden>Contribute and security reports</h2>
-      <p data-lang="es">Las contribuciones son bienvenidas, especialmente revisión del protocolo y el modelo de amenazas. Lee <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a> antes de abrir un pull request.</p>
-      <p data-lang="en" hidden>Contributions are welcome, especially protocol and threat-model review. Read <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a> before opening a pull request.</p>
-      <p data-lang="es">Vulnerabilidades sospechosas: informe privado según <a href="../SECURITY.md">SECURITY.md</a>. No abras un issue público para un informe de seguridad.</p>
-      <p data-lang="en" hidden>Suspected vulnerabilities: report privately per <a href="../SECURITY.md">SECURITY.md</a>. Do not open a public issue for a security report.</p>
+      <p data-lang="es">Las contribuciones son bienvenidas, especialmente revisión del protocolo y el modelo de amenazas. Lee <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> antes de abrir un pull request.</p>
+      <p data-lang="en" hidden>Contributions are welcome, especially protocol and threat-model review. Read <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> before opening a pull request.</p>
+      <p data-lang="es">Vulnerabilidades sospechosas: informe privado según <a href="https://github.com/KiritoXD01/secure-fields/blob/master/SECURITY.md">SECURITY.md</a>. No abras un issue público para un informe de seguridad.</p>
+      <p data-lang="en" hidden>Suspected vulnerabilities: report privately per <a href="https://github.com/KiritoXD01/secure-fields/blob/master/SECURITY.md">SECURITY.md</a>. Do not open a public issue for a security report.</p>
     </section>
   </main>
 

@@ -55,11 +55,11 @@
       <h2 data-lang="en" hidden>Getting started</h2>
       <div data-lang="es">
         <p>El repositorio es hoy una base de especificación y documentación. PHP y JavaScript <strong>no están implementados</strong>.</p>
-        <p>Cuando existan paquetes, la línea base esperada (según <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a>) incluirá PHP 8.3+ con extensión Sodium, Composer, Node.js LTS y npm. Hasta que haya manifiestos de paquete, prepara cambios de especificación como Markdown.</p>
+        <p>Cuando existan paquetes, la línea base esperada (según <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>) incluirá PHP 8.3+ con extensión Sodium, Composer, Node.js LTS y npm. Hasta que haya manifiestos de paquete, prepara cambios de especificación como Markdown.</p>
       </div>
       <div data-lang="en" hidden>
         <p>The repository is currently a specification and documentation foundation. PHP and JavaScript are <strong>not implemented</strong>.</p>
-        <p>When packages exist, the expected baseline per <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a> includes PHP 8.3+ with the Sodium extension, Composer, Node.js LTS, and npm. Until package manifests exist, prepare specification changes as Markdown.</p>
+        <p>When packages exist, the expected baseline per <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> includes PHP 8.3+ with the Sodium extension, Composer, Node.js LTS, and npm. Until package manifests exist, prepare specification changes as Markdown.</p>
       </div>
       <div class="placeholder" data-lang="es">
         <strong>Próximamente — instalación</strong>
@@ -75,12 +75,12 @@
       <h2 id="protocol-heading" data-lang="es">Visión general del protocolo</h2>
       <h2 data-lang="en" hidden>Protocol overview</h2>
       <div data-lang="es">
-        <p>Estado: <strong>EXPERIMENTAL</strong>. No es una especificación congelada ni lista para producción. Fuente: <a href="../specification/PROTOCOL.md">specification/PROTOCOL.md</a>.</p>
+        <p>Estado: <strong>EXPERIMENTAL</strong>. No es una especificación congelada ni lista para producción. Fuente: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PROTOCOL.md">specification/PROTOCOL.md</a>.</p>
         <p><strong>Objetivos:</strong> cifrar valores seleccionados antes de enviarlos al backend; mantener la clave privada solo en infraestructura de confianza; versionado e identificación de claves; interoperabilidad entre lenguajes; fallar de forma segura (sin enviar texto plano si el cifrado falla).</p>
         <p><strong>No objetivos:</strong> sustituir HTTPS; autenticar al usuario; mitigar XSS o backend comprometido; ofrecer un programa PCI DSS.</p>
       </div>
       <div data-lang="en" hidden>
-        <p>Status: <strong>EXPERIMENTAL</strong>. Not a frozen specification or production-ready. Source: <a href="../specification/PROTOCOL.md">specification/PROTOCOL.md</a>.</p>
+        <p>Status: <strong>EXPERIMENTAL</strong>. Not a frozen specification or production-ready. Source: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PROTOCOL.md">specification/PROTOCOL.md</a>.</p>
         <p><strong>Goals:</strong> encrypt selected fields before they reach the backend; keep the private key on trusted infrastructure; versioning and key identification; cross-language interoperability; fail closed (no plaintext when encryption fails).</p>
         <p><strong>Non-goals:</strong> replacing HTTPS; authenticating the user; mitigating XSS or a compromised backend; providing a PCI DSS compliance program.</p>
       </div>
@@ -102,20 +102,20 @@
         <li>Serializes inner envelope as UTF-8 JSON and encrypts to the backend public key.</li>
         <li>Submits outer JSON over HTTPS; backend validates, decrypts, and treats <code>value</code> as untrusted.</li>
       </ol>
-      <p data-lang="es"><strong>EXPERIMENTAL:</strong> la versión <code>"1"</code> propone libsodium sealed boxes (<code>crypto_box_seal</code>). Ver <a href="../specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
-      <p data-lang="en" hidden><strong>EXPERIMENTAL:</strong> version <code>"1"</code> proposes libsodium sealed boxes (<code>crypto_box_seal</code>). See <a href="../specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
+      <p data-lang="es"><strong>EXPERIMENTAL:</strong> la versión <code>"1"</code> propone libsodium sealed boxes (<code>crypto_box_seal</code>). Ver <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
+      <p data-lang="en" hidden><strong>EXPERIMENTAL:</strong> version <code>"1"</code> proposes libsodium sealed boxes (<code>crypto_box_seal</code>). See <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
     </section>
 
     <section id="payload" aria-labelledby="payload-heading">
       <h2 id="payload-heading" data-lang="es">Formato de carga (alto nivel)</h2>
       <h2 data-lang="en" hidden>Payload shape (high level)</h2>
       <div data-lang="es">
-        <p>Dos capas. Fuente: <a href="../specification/PAYLOAD.md">specification/PAYLOAD.md</a> (estado <strong>PROPUESTO</strong>).</p>
+        <p>Dos capas. Fuente: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PAYLOAD.md">specification/PAYLOAD.md</a> (estado <strong>PROPUESTO</strong>).</p>
         <p><strong>Carga externa</strong> (JSON con el formulario o la API): campos <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>ciphertext</code> (Base64 del sealed box). Para la versión <code>"1"</code>, valores experimentales: <code>version</code> = <code>"1"</code>, <code>algorithm</code> = <code>"crypto_box_seal"</code>.</p>
         <p><strong>Sobre interno</strong> (JSON UTF-8 cifrado dentro de <code>ciphertext</code>): incluye entre otros <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>field</code>, <code>purpose</code>, <code>iat</code>, <code>exp</code>, <code>nonce</code>, <code>value</code>. El backend debe comparar el interior con la carga externa; los campos externos no están cubiertos por la etiqueta del sealed box.</p>
       </div>
       <div data-lang="en" hidden>
-        <p>Two layers. Source: <a href="../specification/PAYLOAD.md">specification/PAYLOAD.md</a> (<strong>PROPOSED</strong> status).</p>
+        <p>Two layers. Source: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PAYLOAD.md">specification/PAYLOAD.md</a> (<strong>PROPOSED</strong> status).</p>
         <p><strong>Outer payload</strong> (JSON with the form or API): fields <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>ciphertext</code> (Base64 sealed box). For version <code>"1"</code>, experimental values: <code>version</code> = <code>"1"</code>, <code>algorithm</code> = <code>"crypto_box_seal"</code>.</p>
         <p><strong>Inner envelope</strong> (UTF-8 JSON encrypted inside <code>ciphertext</code>): includes <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>field</code>, <code>purpose</code>, <code>iat</code>, <code>exp</code>, <code>nonce</code>, <code>value</code>, among others. The backend must compare inner and outer; outer fields are not covered by the sealed-box authentication tag.</p>
       </div>
@@ -131,7 +131,7 @@
       <h2 id="sec-doc-heading" data-lang="es">Consideraciones de seguridad</h2>
       <h2 data-lang="en" hidden>Security considerations</h2>
       <div data-lang="es">
-        <p>Modelo de amenazas <strong>EXPERIMENTAL</strong>: <a href="../specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a>.</p>
+        <p>Modelo de amenazas <strong>EXPERIMENTAL</strong>: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a>.</p>
         <ul>
           <li>HTTPS obligatorio para página, scripts, clave pública y envío de cargas.</li>
           <li>Defensa en profundidad sobre autenticación, autorización y validación.</li>
@@ -142,7 +142,7 @@
         <p>Tarjetas: no elimina el alcance PCI DSS si el backend puede descifrar el PAN; no almacenar CVV tras la autorización.</p>
       </div>
       <div data-lang="en" hidden>
-        <p><strong>EXPERIMENTAL</strong> threat model: <a href="../specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a>.</p>
+        <p><strong>EXPERIMENTAL</strong> threat model: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">SECURITY-CONSIDERATIONS.md</a>.</p>
         <ul>
           <li>HTTPS required for pages, scripts, public key fetch, and payload submission.</li>
           <li>Defense in depth on top of authentication, authorization, and validation.</li>
@@ -177,24 +177,24 @@
               <td data-label-es="Componente" data-label-en="Component">PHP core</td>
               <td data-label-es="ID" data-label-en="ID"><code>secure-fields/php</code></td>
               <td data-label-es="Estado" data-label-en="Status">
-                <span data-lang="es">Planificado, sin código — <a href="../packages/php/README.md">README</a></span>
-                <span data-lang="en" hidden>Planned, no code — <a href="../packages/php/README.md">README</a></span>
+                <span data-lang="es">Planificado, sin código — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/php/README.md">README</a></span>
+                <span data-lang="en" hidden>Planned, no code — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/php/README.md">README</a></span>
               </td>
             </tr>
             <tr>
               <td data-label-es="Componente" data-label-en="Component">JavaScript SDK</td>
               <td data-label-es="ID" data-label-en="ID"><code>@secure-fields/javascript</code></td>
               <td data-label-es="Estado" data-label-en="Status">
-                <span data-lang="es">Planificado, sin código — <a href="../packages/javascript/README.md">README</a></span>
-                <span data-lang="en" hidden>Planned, no code — <a href="../packages/javascript/README.md">README</a></span>
+                <span data-lang="es">Planificado, sin código — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/javascript/README.md">README</a></span>
+                <span data-lang="en" hidden>Planned, no code — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/javascript/README.md">README</a></span>
               </td>
             </tr>
             <tr>
               <td data-label-es="Componente" data-label-en="Component">Laravel</td>
               <td data-label-es="ID" data-label-en="ID"><code>secure-fields/laravel</code></td>
               <td data-label-es="Estado" data-label-en="Status">
-                <span data-lang="es">Planificado; depende del núcleo PHP — <a href="../packages/laravel/README.md">README</a></span>
-                <span data-lang="en" hidden>Planned; depends on PHP core — <a href="../packages/laravel/README.md">README</a></span>
+                <span data-lang="es">Planificado; depende del núcleo PHP — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/laravel/README.md">README</a></span>
+                <span data-lang="en" hidden>Planned; depends on PHP core — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/laravel/README.md">README</a></span>
               </td>
             </tr>
           </tbody>
@@ -215,8 +215,8 @@ $secureFields->decrypt($payload);</pre>
     <section id="roadmap" aria-labelledby="roadmap-heading">
       <h2 id="roadmap-heading" data-lang="es">Hoja de ruta</h2>
       <h2 data-lang="en" hidden>Roadmap</h2>
-      <p data-lang="es">Sin fechas comprometidas. Decisiones criptográficas <strong>PROPUESTAS</strong> hasta completar revisión de seguridad. <a href="../ROADMAP.md">ROADMAP.md</a></p>
-      <p data-lang="en" hidden>No committed dates. Cryptographic decisions remain <strong>PROPOSED</strong> until security review. <a href="../ROADMAP.md">ROADMAP.md</a></p>
+      <p data-lang="es">Sin fechas comprometidas. Decisiones criptográficas <strong>PROPUESTAS</strong> hasta completar revisión de seguridad. <a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a></p>
+      <p data-lang="en" hidden>No committed dates. Cryptographic decisions remain <strong>PROPOSED</strong> until security review. <a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a></p>
       <div class="table-wrap table-stack">
         <table>
           <thead>
@@ -275,21 +275,21 @@ $secureFields->decrypt($payload);</pre>
     <section id="contributing" aria-labelledby="contrib-doc-heading">
       <h2 id="contrib-doc-heading" data-lang="es">Contribuir</h2>
       <h2 data-lang="en" hidden>Contributing</h2>
-      <p data-lang="es">Lee <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a>. Prefijos de rama sugeridos: <code>docs/</code>, <code>spec/</code>, <code>feat/</code>, <code>fix/</code>, <code>chore/</code>. Seguridad: <a href="../SECURITY.md">SECURITY.md</a> (informes privados, no issues públicos).</p>
-      <p data-lang="en" hidden>Read <a href="../CONTRIBUTING.md">CONTRIBUTING.md</a>. Suggested branch prefixes: <code>docs/</code>, <code>spec/</code>, <code>feat/</code>, <code>fix/</code>, <code>chore/</code>. Security: <a href="../SECURITY.md">SECURITY.md</a> (private reports, not public issues).</p>
+      <p data-lang="es">Lee <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>. Prefijos de rama sugeridos: <code>docs/</code>, <code>spec/</code>, <code>feat/</code>, <code>fix/</code>, <code>chore/</code>. Seguridad: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/SECURITY.md">SECURITY.md</a> (informes privados, no issues públicos).</p>
+      <p data-lang="en" hidden>Read <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>. Suggested branch prefixes: <code>docs/</code>, <code>spec/</code>, <code>feat/</code>, <code>fix/</code>, <code>chore/</code>. Security: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/SECURITY.md">SECURITY.md</a> (private reports, not public issues).</p>
     </section>
 
     <section id="sources" aria-labelledby="sources-heading">
       <h2 id="sources-heading" data-lang="es">Fuentes en el repositorio</h2>
       <h2 data-lang="en" hidden>Repository sources</h2>
       <ul>
-        <li><a href="../README.md">README.md</a></li>
-        <li><a href="../specification/PROTOCOL.md">specification/PROTOCOL.md</a></li>
-        <li><a href="../specification/CRYPTOGRAPHY.md">specification/CRYPTOGRAPHY.md</a></li>
-        <li><a href="../specification/PAYLOAD.md">specification/PAYLOAD.md</a></li>
-        <li><a href="../specification/SECURITY-CONSIDERATIONS.md">specification/SECURITY-CONSIDERATIONS.md</a></li>
-        <li><a href="../specification/OPEN-QUESTIONS.md">specification/OPEN-QUESTIONS.md</a></li>
-        <li><a href="../specification/adr/">specification/adr/</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/README.md">README.md</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PROTOCOL.md">specification/PROTOCOL.md</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/CRYPTOGRAPHY.md">specification/CRYPTOGRAPHY.md</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PAYLOAD.md">specification/PAYLOAD.md</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">specification/SECURITY-CONSIDERATIONS.md</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/OPEN-QUESTIONS.md">specification/OPEN-QUESTIONS.md</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/tree/master/specification/adr">specification/adr/</a></li>
       </ul>
     </section>
 

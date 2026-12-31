@@ -5,9 +5,10 @@ Static landing and documentation pages for the Secure Fields project. No build s
 ## Contents
 
 - `index.html` — project overview, problem statement, how it works, planned packages, security limits, status
-- `docs.html` — structured documentation draft with links to repository Markdown sources
+- `docs.html` — structured documentation draft with links to repository Markdown sources on GitHub
 - `css/site.css` — shared styles
 - `js/i18n.js` — Spanish/English language switch (default: Spanish)
+- `.nojekyll` — tells GitHub Pages not to run Jekyll
 
 ## Local preview
 
@@ -19,7 +20,17 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 Open `http://127.0.0.1:8765/` for the landing page and `http://127.0.0.1:8765/docs.html` for documentation.
 
-Links to specification files use paths such as `../specification/PROTOCOL.md`. Those work when browsing from a full repository checkout; they are not served by `http.server` when it is started only from `website/`.
+Links to specification and package Markdown files point to GitHub so they work both from a local preview of this directory and from the published site.
+
+## GitHub Pages
+
+The workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) publishes this directory to GitHub Pages.
+
+Expected project URL after Pages is enabled and the workflow succeeds:
+
+`https://kiritoxd01.github.io/secure-fields/`
+
+Production deploys run on pushes to `master` that touch `website/` or the Pages workflow. The landing-docs branch can also deploy so the site can be reviewed before merge. Until that first successful deploy, the Pages URL may still return 404.
 
 ## Accuracy
 
