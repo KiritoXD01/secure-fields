@@ -35,17 +35,17 @@
     <header class="hero">
       <div data-lang="es">
         <h1>Documentación</h1>
-        <p class="lead">Resumen fiel del repositorio. Las guías de implementación detalladas llegarán cuando existan paquetes publicados.</p>
+        <p class="lead">Resumen fiel del repositorio. PHP y JavaScript tienen implementaciones experimentales; no hay paquetes publicados.</p>
       </div>
       <div data-lang="en" hidden>
         <h1>Documentation</h1>
-        <p class="lead">Faithful summary of the repository. Detailed implementation guides will arrive when packages are published.</p>
+        <p class="lead">Faithful summary of the repository. PHP and JavaScript have experimental implementations; no packages are published.</p>
       </div>
       <div class="banner" data-lang="es" role="note">
-        <strong>Experimental / no auditado.</strong> No hay paquetes Composer ni npm instalables. El protocolo y la criptografía están marcados como PROPUESTOS o ABIERTOS donde corresponda.
+        <strong>Experimental / no auditado.</strong> Hay código experimental de PHP y JavaScript en el repositorio. No hay paquetes publicados en Composer ni npm. No uses esto para proteger datos de producción.
       </div>
       <div class="banner" data-lang="en" hidden role="note">
-        <strong>Experimental / not audited.</strong> No installable Composer or npm packages exist. Protocol and cryptography are marked PROPOSED or OPEN where applicable.
+        <strong>Experimental / not audited.</strong> Experimental PHP and JavaScript code exists in the repository. No Composer or npm packages are published. Do not use this to protect production data.
       </div>
       <p><a href="index.html" data-lang="es">← Volver al inicio</a><a href="index.html" data-lang="en" hidden>← Back to home</a></p>
     </header>
@@ -54,20 +54,26 @@
       <h2 id="gs-heading" data-lang="es">Primeros pasos</h2>
       <h2 data-lang="en" hidden>Getting started</h2>
       <div data-lang="es">
-        <p>El repositorio es hoy una base de especificación y documentación. PHP y JavaScript <strong>no están implementados</strong>.</p>
-        <p>Cuando existan paquetes, la línea base esperada (según <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>) incluirá PHP 8.3+ con extensión Sodium, Composer, Node.js LTS y npm. Hasta que haya manifiestos de paquete, prepara cambios de especificación como Markdown.</p>
+        <p>El repositorio contiene especificación, el núcleo PHP experimental y el SDK JavaScript experimental. Laravel <strong>no está implementado</strong>. Nada de esto está publicado ni auditado.</p>
+        <p>Línea base (según <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>): PHP 8.3+ con Sodium, Composer, Node.js LTS y npm. Instalación local desde el clon:</p>
+        <pre>composer install --working-dir=packages/php
+npm ci --prefix packages/javascript</pre>
+        <p>Consulta los README de cada paquete para las API experimentales. No copies claves privadas a Git, logs ni al navegador.</p>
       </div>
       <div data-lang="en" hidden>
-        <p>The repository is currently a specification and documentation foundation. PHP and JavaScript are <strong>not implemented</strong>.</p>
-        <p>When packages exist, the expected baseline per <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> includes PHP 8.3+ with the Sodium extension, Composer, Node.js LTS, and npm. Until package manifests exist, prepare specification changes as Markdown.</p>
+        <p>The repository contains the specification, the experimental PHP core, and the experimental JavaScript SDK. Laravel is <strong>not implemented</strong>. None of this is published or audited.</p>
+        <p>Baseline per <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>: PHP 8.3+ with Sodium, Composer, Node.js LTS, and npm. Local install from a clone:</p>
+        <pre>composer install --working-dir=packages/php
+npm ci --prefix packages/javascript</pre>
+        <p>See each package README for the experimental APIs. Do not copy private keys into Git, logs, or the browser.</p>
       </div>
       <div class="placeholder" data-lang="es">
-        <strong>Próximamente — instalación</strong>
-        No incluyas comandos <code>composer require</code> ni <code>npm install</code> de paquetes Secure Fields: aún no se han publicado.
+        <strong>Paquetes publicados — próximamente</strong>
+        No uses <code>composer require secure-fields/php</code> ni <code>npm install @secure-fields/javascript</code> como si estuvieran en Packagist o npm: no se han publicado.
       </div>
       <div class="placeholder" data-lang="en" hidden>
-        <strong>Coming later — installation</strong>
-        Do not use <code>composer require</code> or <code>npm install</code> for Secure Fields packages—they are not released yet.
+        <strong>Published packages — coming later</strong>
+        Do not run <code>composer require secure-fields/php</code> or <code>npm install @secure-fields/javascript</code> as if they were on Packagist or npm: they are not published.
       </div>
     </section>
 
@@ -102,20 +108,20 @@
         <li>Serializes inner envelope as UTF-8 JSON and encrypts to the backend public key.</li>
         <li>Submits outer JSON over HTTPS; backend validates, decrypts, and treats <code>value</code> as untrusted.</li>
       </ol>
-      <p data-lang="es"><strong>EXPERIMENTAL:</strong> la versión <code>"1"</code> propone libsodium sealed boxes (<code>crypto_box_seal</code>). Ver <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
-      <p data-lang="en" hidden><strong>EXPERIMENTAL:</strong> version <code>"1"</code> proposes libsodium sealed boxes (<code>crypto_box_seal</code>). See <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
+      <p data-lang="es"><strong>EXPERIMENTAL:</strong> la versión <code>"1"</code> usa libsodium sealed boxes (<code>crypto_box_seal</code>). La decisión está registrada y no está auditada. Ver <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
+      <p data-lang="en" hidden><strong>EXPERIMENTAL:</strong> version <code>"1"</code> uses libsodium sealed boxes (<code>crypto_box_seal</code>). The decision is recorded and not audited. See <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/CRYPTOGRAPHY.md">CRYPTOGRAPHY.md</a>.</p>
     </section>
 
     <section id="payload" aria-labelledby="payload-heading">
       <h2 id="payload-heading" data-lang="es">Formato de carga (alto nivel)</h2>
       <h2 data-lang="en" hidden>Payload shape (high level)</h2>
       <div data-lang="es">
-        <p>Dos capas. Fuente: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PAYLOAD.md">specification/PAYLOAD.md</a> (estado <strong>PROPUESTO</strong>).</p>
+        <p>Dos capas. Fuente: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PAYLOAD.md">specification/PAYLOAD.md</a> (decisiones experimentales registradas; no es un protocolo congelado).</p>
         <p><strong>Carga externa</strong> (JSON con el formulario o la API): campos <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>ciphertext</code> (Base64 del sealed box). Para la versión <code>"1"</code>, valores experimentales: <code>version</code> = <code>"1"</code>, <code>algorithm</code> = <code>"crypto_box_seal"</code>.</p>
         <p><strong>Sobre interno</strong> (JSON UTF-8 cifrado dentro de <code>ciphertext</code>): incluye entre otros <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>field</code>, <code>purpose</code>, <code>iat</code>, <code>exp</code>, <code>nonce</code>, <code>value</code>. El backend debe comparar el interior con la carga externa; los campos externos no están cubiertos por la etiqueta del sealed box.</p>
       </div>
       <div data-lang="en" hidden>
-        <p>Two layers. Source: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PAYLOAD.md">specification/PAYLOAD.md</a> (<strong>PROPOSED</strong> status).</p>
+        <p>Two layers. Source: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/PAYLOAD.md">specification/PAYLOAD.md</a> (recorded experimental decisions; not a frozen protocol).</p>
         <p><strong>Outer payload</strong> (JSON with the form or API): fields <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>ciphertext</code> (Base64 sealed box). For version <code>"1"</code>, experimental values: <code>version</code> = <code>"1"</code>, <code>algorithm</code> = <code>"crypto_box_seal"</code>.</p>
         <p><strong>Inner envelope</strong> (UTF-8 JSON encrypted inside <code>ciphertext</code>): includes <code>version</code>, <code>algorithm</code>, <code>key_id</code>, <code>field</code>, <code>purpose</code>, <code>iat</code>, <code>exp</code>, <code>nonce</code>, <code>value</code>, among others. The backend must compare inner and outer; outer fields are not covered by the sealed-box authentication tag.</p>
       </div>
@@ -138,7 +144,7 @@
           <li>Puede reducir exposición en algunos logs e intermediarios <em>después</em> del cifrado en el cliente, para campos realmente cifrados.</li>
           <li>Los sealed boxes detectan modificación de <code>ciphertext</code>; no autentican quién envió el mensaje.</li>
         </ul>
-        <p><strong>No protege contra:</strong> XSS, extensiones comprometidas, malware en el cliente, backend comprometido, robo de clave privada, HTTPS ausente, reenvío de cargas capturadas (requiere controles de aplicación con <code>nonce</code>, <code>iat</code>, <code>exp</code> — mitigaciones <strong>PROPUESTAS</strong>), ni envío de valores elegidos por un atacante cifrados con la clave pública.</p>
+        <p><strong>No protege contra:</strong> XSS, extensiones comprometidas, malware en el cliente, backend comprometido, robo de clave privada, HTTPS ausente, reenvío de cargas capturadas (la expiración temporal no detecta replay; la política por defecto de replay sigue <strong>OPEN</strong>), ni envío de valores elegidos por un atacante cifrados con la clave pública.</p>
         <p>Tarjetas: no elimina el alcance PCI DSS si el backend puede descifrar el PAN; no almacenar CVV tras la autorización.</p>
       </div>
       <div data-lang="en" hidden>
@@ -149,7 +155,7 @@
           <li>May reduce exposure in some logs and intermediaries <em>after</em> client encryption, for fields actually encrypted.</li>
           <li>Sealed boxes detect <code>ciphertext</code> modification; they do not authenticate who sent the message.</li>
         </ul>
-        <p><strong>Does not protect against:</strong> XSS, compromised extensions, client malware, compromised backend, private key theft, missing HTTPS, replay of captured payloads (needs application controls with <code>nonce</code>, <code>iat</code>, <code>exp</code>—<strong>PROPOSED</strong> mitigations), or attacker-chosen values encrypted to the public key.</p>
+        <p><strong>Does not protect against:</strong> XSS, compromised extensions, client malware, compromised backend, private key theft, missing HTTPS, replay of captured payloads (temporary expiry is not replay detection; the default replay policy remains <strong>OPEN</strong>), or attacker-chosen values encrypted to the public key.</p>
         <p>Payment cards: does not remove PCI DSS scope if the backend can decrypt the PAN; do not store CVV after authorization.</p>
       </div>
     </section>
@@ -177,16 +183,16 @@
               <td data-label-es="Componente" data-label-en="Component">PHP core</td>
               <td data-label-es="ID" data-label-en="ID"><code>secure-fields/php</code></td>
               <td data-label-es="Estado" data-label-en="Status">
-                <span data-lang="es">Planificado, sin código — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/php/README.md">README</a></span>
-                <span data-lang="en" hidden>Planned, no code — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/php/README.md">README</a></span>
+                <span data-lang="es">Experimental, no publicado — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/php/README.md">README</a></span>
+                <span data-lang="en" hidden>Experimental, unreleased — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/php/README.md">README</a></span>
               </td>
             </tr>
             <tr>
               <td data-label-es="Componente" data-label-en="Component">JavaScript SDK</td>
               <td data-label-es="ID" data-label-en="ID"><code>@secure-fields/javascript</code></td>
               <td data-label-es="Estado" data-label-en="Status">
-                <span data-lang="es">Planificado, sin código — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/javascript/README.md">README</a></span>
-                <span data-lang="en" hidden>Planned, no code — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/javascript/README.md">README</a></span>
+                <span data-lang="es">Experimental, no publicado — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/javascript/README.md">README</a></span>
+                <span data-lang="en" hidden>Experimental, unreleased — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/javascript/README.md">README</a></span>
               </td>
             </tr>
             <tr>
@@ -200,23 +206,28 @@
           </tbody>
         </table>
       </div>
-      <p data-lang="es">API <em>conceptual</em> (no implementada):</p>
-      <p data-lang="en" hidden><em>Conceptual</em> API (not implemented):</p>
-      <pre>// JavaScript (conceptual)
-const secureFields = new SecureFields({
-    publicKeyUrl: '/secure-fields/public-key'
-});
-await secureFields.attach('#payment-form');
+      <p data-lang="es">API <em>experimental</em> (existe en el repositorio, no publicada, no lista para producción). La aplicación debe suministrar <code>purpose</code>. Un descifrado correcto no autentica al remitente ni detecta replay.</p>
+      <p data-lang="en" hidden><em>Experimental</em> API (present in the repository, unreleased, not production-ready). The application must supply <code>purpose</code>. Successful decryption does not authenticate the sender or detect replay.</p>
+      <pre>// JavaScript (experimental, unreleased)
+import { fetchPublicKeyMetadata, attachFormEncryption } from '@secure-fields/javascript';
 
-// PHP (conceptual)
-$secureFields->decrypt($payload);</pre>
+const metadata = await fetchPublicKeyMetadata('/secure-fields/public-key');
+attachFormEncryption(document.querySelector('#checkout-form'), {
+    purpose: 'checkout.account',
+    metadata,
+});
+
+// PHP (experimental, unreleased)
+$decrypted = $decryptor->decrypt($payload, 'account_number', 'checkout.account');</pre>
+      <p data-lang="es">HTML experimental: <code>&lt;input name="account_number" data-secure-field&gt;</code>. El SDK cifra al enviar el formulario. Si el cifrado falla, no se envía el texto plano. El descifrado Node vive en <code>@secure-fields/javascript/server</code> y no debe ir al navegador.</p>
+      <p data-lang="en" hidden>Experimental HTML: <code>&lt;input name="account_number" data-secure-field&gt;</code>. The SDK encrypts at submit time. If encryption fails, plaintext is not submitted. Node decryption lives on <code>@secure-fields/javascript/server</code> and must not ship to the browser.</p>
     </section>
 
     <section id="roadmap" aria-labelledby="roadmap-heading">
       <h2 id="roadmap-heading" data-lang="es">Hoja de ruta</h2>
       <h2 data-lang="en" hidden>Roadmap</h2>
-      <p data-lang="es">Sin fechas comprometidas. Decisiones criptográficas <strong>PROPUESTAS</strong> hasta completar revisión de seguridad. <a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a></p>
-      <p data-lang="en" hidden>No committed dates. Cryptographic decisions remain <strong>PROPOSED</strong> until security review. <a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a></p>
+      <p data-lang="es">Sin fechas comprometidas. Las decisiones experimentales registradas no sustituyen una revisión de seguridad independiente. Quedan ítems <strong>OPEN</strong> o aplazados. <a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a></p>
+      <p data-lang="en" hidden>No committed dates. Recorded experimental decisions are not an independent security review. Some items remain <strong>OPEN</strong> or deferred. <a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a></p>
       <div class="table-wrap table-stack">
         <table>
           <thead>
@@ -242,22 +253,22 @@ $secureFields->decrypt($payload);</pre>
             <tr>
               <td data-label-es="Versión" data-label-en="Version">0.2.0</td>
               <td data-label-es="Alcance" data-label-en="Scope">
-                <span data-lang="es">Núcleo PHP independiente de Laravel</span>
-                <span data-lang="en" hidden>PHP core independent of Laravel</span>
+                <span data-lang="es">Núcleo PHP independiente de Laravel — implementación experimental, no publicada</span>
+                <span data-lang="en" hidden>PHP core independent of Laravel — experimental implementation, unreleased</span>
               </td>
             </tr>
             <tr>
               <td data-label-es="Versión" data-label-en="Version">0.3.0</td>
               <td data-label-es="Alcance" data-label-en="Scope">
-                <span data-lang="es">SDK JavaScript independiente de frameworks</span>
-                <span data-lang="en" hidden>JavaScript SDK independent of frameworks</span>
+                <span data-lang="es">SDK JavaScript independiente de frameworks — implementación experimental, no publicada</span>
+                <span data-lang="en" hidden>JavaScript SDK independent of frameworks — experimental implementation, unreleased</span>
               </td>
             </tr>
             <tr>
               <td data-label-es="Versión" data-label-en="Version">0.4.0</td>
               <td data-label-es="Alcance" data-label-en="Scope">
-                <span data-lang="es">Integración Laravel sobre el núcleo PHP</span>
-                <span data-lang="en" hidden>Laravel integration on PHP core</span>
+                <span data-lang="es">Integración Laravel sobre el núcleo PHP — no implementada</span>
+                <span data-lang="en" hidden>Laravel integration on PHP core — not implemented</span>
               </td>
             </tr>
             <tr>
@@ -290,6 +301,9 @@ $secureFields->decrypt($payload);</pre>
         <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/SECURITY-CONSIDERATIONS.md">specification/SECURITY-CONSIDERATIONS.md</a></li>
         <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/specification/OPEN-QUESTIONS.md">specification/OPEN-QUESTIONS.md</a></li>
         <li><a href="https://github.com/KiritoXD01/secure-fields/tree/master/specification/adr">specification/adr/</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/php/README.md">packages/php/README.md</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/javascript/README.md">packages/javascript/README.md</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/tests/interoperability/README.md">tests/interoperability/README.md</a></li>
       </ul>
     </section>
 
@@ -297,12 +311,12 @@ $secureFields->decrypt($payload);</pre>
       <h2 id="later-heading" data-lang="es">Próximamente</h2>
       <h2 data-lang="en" hidden>Coming later</h2>
       <div class="placeholder" data-lang="es">
-        <strong>Guías de implementación</strong>
-        Tutoriales paso a paso, ejemplos ejecutables y referencia de API aparecerán tras publicar <code>secure-fields/php</code> y <code>@secure-fields/javascript</code>.
+        <strong>Guías de implementación y ejemplos</strong>
+        Los ejemplos en <code>examples/</code> siguen planificados. Las API experimentales están en los README de los paquetes. Publicación en Composer/npm aún no existe.
       </div>
       <div class="placeholder" data-lang="en" hidden>
-        <strong>Implementation guides</strong>
-        Step-by-step tutorials, runnable examples, and API reference will appear after <code>secure-fields/php</code> and <code>@secure-fields/javascript</code> are published.
+        <strong>Implementation guides and examples</strong>
+        The <code>examples/</code> apps remain planned. Experimental APIs are documented in the package READMEs. Composer/npm publication does not exist yet.
       </div>
       <div class="placeholder" data-lang="es">
         <strong>Integración Laravel</strong>
@@ -314,11 +328,11 @@ $secureFields->decrypt($payload);</pre>
       </div>
       <div class="placeholder" data-lang="es">
         <strong>Pruebas de interoperabilidad</strong>
-        Resultados publicados previstos para la ruta hacia 1.0.0.
+        Existe una suite experimental en <code>tests/interoperability/</code>. No es una revisión de seguridad ni resultados publicados para 1.0.0. Replay no se afirma.
       </div>
       <div class="placeholder" data-lang="en" hidden>
         <strong>Interoperability tests</strong>
-        Published results expected on the path to 1.0.0.
+        An experimental suite exists in <code>tests/interoperability/</code>. It is not a security review or published 1.0.0 results. Replay safety is not claimed.
       </div>
     </section>
   </main>

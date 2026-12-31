@@ -10,7 +10,7 @@ Secure Fields is an open-source, language-agnostic field-level encryption soluti
 
 Secure Fields is designed so that selected form values can be encrypted in the browser with a backend public key. The matching private key stays on trusted backend infrastructure. The backend decrypts received values and then applies normal application validation.
 
-The protocol is intended to be independent of programming languages and frameworks. PHP is the first planned backend implementation. JavaScript is the first planned frontend implementation. Laravel support is planned as a dedicated integration package.
+The protocol is intended to be independent of programming languages and frameworks. Experimental PHP and JavaScript implementations exist in this repository and are unreleased. Laravel support remains planned as a dedicated integration package.
 
 ## Problem statement
 
@@ -89,7 +89,7 @@ The repository currently contains protocol drafts, architecture decision records
 - No independent security review has been completed.
 - PHP 8.3 remains the backend baseline.
 
-A static bilingual site lives in [`website/`](website/). GitHub Pages publishes that directory after the Pages workflow succeeds; the expected URL is `https://kiritoxd01.github.io/secure-fields/`. The site summarizes this repository; packages remain unreleased.
+A static bilingual site lives in [`website/`](website/) and is published at `https://kiritoxd01.github.io/secure-fields/`. The site summarizes this repository; packages remain unreleased.
 
 Read the specification before proposing implementation work:
 

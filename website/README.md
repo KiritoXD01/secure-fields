@@ -4,8 +4,8 @@ Static landing and documentation pages for the Secure Fields project. No build s
 
 ## Contents
 
-- `index.html` — project overview, problem statement, how it works, planned packages, security limits, status
-- `docs.html` — structured documentation draft with links to repository Markdown sources on GitHub
+- `index.html` — project overview, problem statement, how it works, experimental PHP/JS packages, Laravel still planned, security limits, status
+- `docs.html` — structured documentation with experimental package APIs and links to repository Markdown sources on GitHub
 - `css/site.css` — shared styles
 - `js/i18n.js` — Spanish/English language switch (default: Spanish)
 - `.nojekyll` — tells GitHub Pages not to run Jekyll
@@ -24,14 +24,14 @@ Links to specification and package Markdown files point to GitHub so they work b
 
 ## GitHub Pages
 
-The workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) publishes this directory to GitHub Pages. Pages is enabled with **GitHub Actions** as the source. The workflow still requests enablement on first run if needed.
+The workflow [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) publishes this directory to GitHub Pages.
 
-Expected project URL after Pages is enabled and the workflow succeeds:
+Published URL:
 
 `https://kiritoxd01.github.io/secure-fields/`
 
-Production deploys run on pushes to `master` that touch `website/` or the Pages workflow. The landing-docs branch can also deploy so the site can be reviewed before merge. Until that first successful deploy, the Pages URL may still return 404.
+Production deploys run on pushes to `master` that touch `website/` or the Pages workflow. Changes on a feature branch do not update the live site until they are merged to `master`.
 
 ## Accuracy
 
-The site reflects the experimental, not-audited status of the project. Packages are not released. Do not treat conceptual API examples as implemented.
+The site reflects the experimental, not-audited status of the project. PHP and JavaScript implementations exist in the repository and are unreleased. Laravel is not implemented. Do not treat experimental API examples as production-ready, and do not invent published Composer or npm install commands.
