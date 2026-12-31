@@ -19,7 +19,9 @@ Status: in progress. Draft documents exist in [`specification/`](specification/)
 - Payload validation
 - Tests
 
-The PHP core must work independently of Laravel. Package identifier: `secure-fields/php`. Namespace: `SecureFields\`.
+Status: experimental implementation exists in [`packages/php`](packages/php). The package is unreleased.
+
+The PHP core works independently of Laravel. Package identifier: `secure-fields/php`. Namespace: `SecureFields\`.
 
 ## 0.3.0 — JavaScript SDK
 
@@ -28,7 +30,9 @@ The PHP core must work independently of Laravel. Package identifier: `secure-fie
 - Form integration
 - Tests
 
-The JavaScript SDK must work independently of frontend frameworks. Package identifier: `@secure-fields/javascript`.
+Status: experimental implementation exists in [`packages/javascript`](packages/javascript). The package is unreleased. Browser code encrypts. Node/backend code can decrypt. The public-key metadata document is temporary because CQ-20 remains open.
+
+The JavaScript SDK works independently of frontend frameworks. Package identifier: `@secure-fields/javascript`.
 
 ## 0.4.0 — Laravel Integration
 
@@ -37,7 +41,9 @@ The JavaScript SDK must work independently of frontend frameworks. Package ident
 - Facade
 - Request integration
 
-Package identifier: `secure-fields/laravel`. This package must depend on the PHP core rather than reimplementing cryptography.
+Status: not implemented.
+
+Package identifier: `secure-fields/laravel`. This package must depend on the PHP core rather than reimplementing cryptography. `multipart/form-data` remains deferred.
 
 ## 1.0.0 — Stable Release
 
@@ -46,4 +52,4 @@ Package identifier: `secure-fields/laravel`. This package must depend on the PHP
 - Independent security review
 - Stable protocol
 
-A stable release requires a frozen protocol version, published interoperability results, and an independent security review. Until then, do not treat Secure Fields as production-ready.
+Status: experimental interoperability tests exist in [`tests/interoperability/`](tests/interoperability/). A stable release still requires a frozen protocol version, published interoperability results, and an independent security review. Until then, do not treat Secure Fields as production-ready. Do not claim replay safety, origin binding, or PCI DSS compliance.

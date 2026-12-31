@@ -14,7 +14,7 @@ keys/
 private/
 
 # PHP / Composer
-/vendor/
+vendor/
 composer.phar
 .phpunit.result.cache
 .phpunit.cache/

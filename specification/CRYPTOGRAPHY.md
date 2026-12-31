@@ -1,6 +1,6 @@
 # Cryptography
 
-Status: **EXPERIMENTAL**. CQ-01, CQ-02, and CQ-03 are recorded for protocol version `"1"`. This document is not an independent security review, and the design is not production-ready. No cryptographic implementation exists in this repository yet.
+Status: **EXPERIMENTAL**. CQ-01, CQ-02, and CQ-03 are recorded for protocol version `"1"`. This document is not an independent security review, and the design is not production-ready. Experimental PHP and JavaScript implementations exist in this repository and are unreleased.
 
 Related documents:
 

@@ -34,11 +34,11 @@ Field-level encryption can reduce exposure of selected values after they leave t
 
 ```mermaid
 flowchart LR
-  Browser["Browser form"] --> JS["JavaScript SDK planned"]
+  Browser["Browser form"] --> JS["JavaScript SDK experimental"]
   JS -->|"fetch public key"| Backend["Backend"]
   JS -->|"encrypt inner envelope"| Payload["JSON payload"]
   Payload -->|"HTTPS POST"| Backend
-  Backend --> Decrypt["PHP core planned"]
+  Backend --> Decrypt["PHP core experimental"]
   Decrypt --> App["Application logic"]
 ```
 
@@ -46,7 +46,7 @@ HTTPS remains mandatory. Client-side encryption is not a substitute for transpor
 
 ## Main features
 
-These features describe the intended design. They are not implemented yet.
+These features describe the experimental design. PHP and JavaScript packages exist in this repository and are unreleased.
 
 - Language-agnostic protocol with versioning and key identification
 - Client-side encryption of selected form fields
@@ -80,11 +80,11 @@ Payment card data needs extra care. If the application backend holds the private
 
 ## Current project status
 
-The repository currently contains protocol drafts, architecture decision records, and placeholders for planned packages.
+The repository currently contains protocol drafts, architecture decision records, and experimental PHP and JavaScript packages.
 
 - Experimental protocol version `"1"` uses `crypto_box_seal`. Envelope and validation rules are recorded experimental decisions. Those records are not independently reviewed and are not a frozen production protocol.
 - Version `"1"` does not claim replay safety, origin binding, or production readiness. `multipart/form-data` is deferred.
-- No PHP, JavaScript, or Laravel SDK is implemented.
+- Experimental PHP and JavaScript implementations exist in this repository. Laravel is not implemented.
 - No package has been published.
 - No independent security review has been completed.
 - PHP 8.3 remains the backend baseline.
@@ -102,45 +102,45 @@ Read the specification before proposing implementation work:
 
 | Component | Identifier | Location | Status |
 | --- | --- | --- | --- |
-| PHP core | `secure-fields/php` | [packages/php](packages/php) | Planned, not released |
-| JavaScript SDK | `@secure-fields/javascript` | [packages/javascript](packages/javascript) | Planned, not released |
+| PHP core | `secure-fields/php` | [packages/php](packages/php) | Experimental, not released |
+| JavaScript SDK | `@secure-fields/javascript` | [packages/javascript](packages/javascript) | Experimental, not released |
 | Laravel integration | `secure-fields/laravel` | [packages/laravel](packages/laravel) | Planned, not released |
 
-The PHP namespace is planned as `SecureFields\`. These package identifiers are proposed names. They are not claims that the names are registered.
+The PHP namespace is `SecureFields\`. These package identifiers are repository names. They are not claims that the names are registered or published.
 
 ## Installation status
 
-Packages are not yet released. There is no installable Composer or npm package in this repository.
+Packages are not released. There is no published Composer or npm package. Local development uses the package directories in this repository.
 
-Do not copy conceptual API examples into production code. The snippets below describe a desired future developer experience only.
-
-Conceptual JavaScript API, not implemented:
+Experimental JavaScript API:
 
 ```javascript
-const secureFields = new SecureFields({
-    publicKeyUrl: '/secure-fields/public-key'
-});
+import { fetchPublicKeyMetadata, attachFormEncryption } from '@secure-fields/javascript';
 
-await secureFields.attach('#payment-form');
+const metadata = await fetchPublicKeyMetadata('/secure-fields/public-key');
+attachFormEncryption(document.querySelector('#checkout-form'), {
+    purpose: 'checkout.account',
+    metadata,
+});
 ```
 
-Conceptual HTML, not implemented:
+Experimental HTML:
 
 ```html
 <input
     type="text"
-    name="card_number"
+    name="account_number"
     data-secure-field
 >
 ```
 
-Conceptual PHP API, not implemented:
+Experimental PHP API:
 
 ```php
-$secureFields->decrypt($payload);
+$decrypted = $decryptor->decrypt($payload, 'account_number', 'checkout.account');
 ```
 
-The future SDK is expected to preserve original form behavior, avoid accidental double encryption, handle dynamic fields, fail closed when encryption fails, avoid sensitive data in logs, and support multiple public keys.
+These APIs are experimental. They do not provide replay safety, origin binding, PCI DSS compliance, or production readiness.
 
 ## Contribution
 

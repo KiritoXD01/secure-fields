@@ -93,7 +93,7 @@ These defaults were recorded on 2026-12-23 so experimental validators have numbe
 
 ## Suggested next implementations
 
-CQ-01 through CQ-03 and the experimental envelope decisions now have a review outcome. Recording those decisions does not freeze the protocol, does not authorize treating Secure Fields as production-ready, and does not complete an independent security review. Package implementation is still not started in this repository. PHP and JavaScript code, when later authorized, should follow the recorded envelope and validation rules. CQ-04, CQ-06, CQ-07, remaining CQ-12 canonical bytes, deferred multipart, and the other operational questions stay open.
+CQ-01 through CQ-03 and the experimental envelope decisions now have a review outcome. Recording those decisions does not freeze the protocol, does not authorize treating Secure Fields as production-ready, and does not complete an independent security review. Experimental PHP and JavaScript package implementations now exist in this repository and remain unreleased. They follow the recorded envelope and validation rules. CQ-04, CQ-06, CQ-07, remaining CQ-12 canonical bytes, deferred multipart, and the other operational questions stay open.
 
 ### Protocol foundation
 
