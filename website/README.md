@@ -35,3 +35,5 @@ Production deploys run on pushes to `master` that touch `website/` or the Pages 
 ## Accuracy
 
 The site reflects the experimental, not-audited status of the project. PHP and JavaScript implementations exist in the repository and are unreleased. Laravel is not implemented. Do not treat experimental API examples as production-ready, and do not invent published Composer or npm install commands.
+
+The published Pages site is static. The runnable decrypting example is [`examples/client-server/`](../examples/client-server/) and must be started locally.
