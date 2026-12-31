@@ -28,7 +28,7 @@ Field-level encryption can reduce exposure of selected values after they leave t
 1. The backend generates a key pair and keeps the private key secret.
 2. The frontend obtains the corresponding public key.
 3. The frontend encrypts selected field values in the browser.
-4. The browser submits ciphertext, not the original plaintext, for those fields.
+4. The browser submits ciphertext, not the original plaintext, for those fields. The experimental JavaScript SDK can keep that ciphertext in the named form field after the user finishes entering a value.
 5. The backend decrypts the payload with the private key.
 6. The application validates and processes the recovered values as untrusted input.
 
@@ -135,6 +135,8 @@ Experimental HTML:
     data-secure-field
 >
 ```
+
+With `attachFormEncryption`, the experimental SDK inserts a visible entry control and keeps the named field as the submitted control. After blur, and before submit, reading that named field yields ciphertext rather than the original plaintext. The visible entry control still holds the typed value so it can be corrected. This is defense in depth only. It does not protect against XSS or malicious JavaScript.
 
 Experimental PHP API:
 

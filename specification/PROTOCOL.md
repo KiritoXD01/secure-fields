@@ -35,7 +35,7 @@ The client, typically browser JavaScript:
 - Encrypts only the fields selected for protection.
 - Builds the inner envelope and outer payload defined in [PAYLOAD.md](PAYLOAD.md).
 - Uses the application-supplied `purpose`. It must not invent a default purpose.
-- Encrypts protected fields when the form or request is submitted, not when the page loads.
+- Encrypts protected fields before the form or request is submitted, not merely when the page loads. An implementation may encrypt earlier, for example after the user leaves a field, so the named control can hold ciphertext.
 - Submits ciphertext for protected fields using the HTTP representation required by the request content type.
 - Must not receive, store, or request the private key.
 - Must not submit the original plaintext of a protected field when encryption fails.

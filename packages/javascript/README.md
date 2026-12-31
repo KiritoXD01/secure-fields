@@ -53,9 +53,15 @@ attachFormEncryption(form, {
 </form>
 ```
 
-The SDK encrypts at submit time, not when the page loads. For `application/x-www-form-urlencoded`, a protected field is replaced with the serialized outer JSON payload. For `application/json`, pass `representation: 'json'` and handle the encrypted object in `onEncryptedJson`. If encryption fails, the form is not submitted and the original sensitive value is not sent as a fallback.
+`attachFormEncryption` wraps each marked control. The original named field stays in the form and is the submitted control. A visible entry control is inserted for typing and correction. The entry control has no `name`, so it is not submitted. If the original control had an `id`, that `id` stays on the named field and labels are pointed at the entry control.
 
-HTTPS remains mandatory. Client-side encryption does not protect against XSS or malicious JavaScript.
+After attach, the named field does not keep the original plaintext. On blur, and again before submit or `sealProtectedFields()`, the SDK writes the Secure Fields ciphertext into the named field. Reading that named field's `value`, or serializing the form with `FormData`, then yields ciphertext for a successfully sealed field. The visible entry control still holds the typed plaintext so the user can edit it. Empty named-field values can appear while the user is still typing or after a failed seal.
+
+For `application/x-www-form-urlencoded`, the named field is submitted as the serialized outer JSON payload. For `application/json`, pass `representation: 'json'` and handle the encrypted object in `onEncryptedJson`. If encryption fails, the form is not submitted, the named field is cleared, and plaintext is not sent as a fallback.
+
+`encryptFormFields()` still encrypts the current entry or unmarked field value and returns the payloads. Applications that serialize a form themselves should call `sealProtectedFields()` first.
+
+This browser behavior is defense in depth only. It does not protect against XSS, malicious JavaScript, compromised extensions, a user inspecting their own browser, or a compromised backend. The visible entry control, and any in-memory copy of the typed value, remain plaintext. HTTPS remains mandatory. The backend private key must never ship to the browser.
 
 ## Node decryption
 
@@ -99,6 +105,7 @@ This implementation does **not** provide:
 - sender authentication
 - PCI DSS compliance
 - production readiness
+- protection against XSS or a user inspecting the visible entry control
 
 Temporary expiry (`exp = iat + 300`) is freshness metadata. It is not replay detection.
 
