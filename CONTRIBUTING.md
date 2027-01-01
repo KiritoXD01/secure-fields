@@ -4,7 +4,7 @@ Thank you for considering a contribution. This project is experimental and not s
 
 ## Development setup
 
-The repository contains experimental PHP and JavaScript packages. They are unreleased and not production-ready.
+The repository contains experimental PHP, JavaScript, and Laravel packages. They are unreleased and not production-ready.
 
 Expected baseline:
 
@@ -17,6 +17,7 @@ Install and check the packages from the repository root:
 
 ```bash
 composer install --working-dir=packages/php
+composer install --working-dir=packages/laravel
 npm ci --prefix packages/javascript
 ```
 
@@ -24,6 +25,9 @@ npm ci --prefix packages/javascript
 composer test --working-dir=packages/php
 composer stan --working-dir=packages/php
 composer cs --working-dir=packages/php
+composer test --working-dir=packages/laravel
+composer stan --working-dir=packages/laravel
+composer cs --working-dir=packages/laravel
 npm test --prefix packages/javascript
 npm run lint --prefix packages/javascript
 npm run format --prefix packages/javascript

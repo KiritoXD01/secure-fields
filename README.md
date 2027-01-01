@@ -10,7 +10,7 @@ Secure Fields is an open-source, language-agnostic field-level encryption soluti
 
 Secure Fields is designed so that selected form values can be encrypted in the browser with a backend public key. The matching private key stays on trusted backend infrastructure. The backend decrypts received values and then applies normal application validation.
 
-The protocol is intended to be independent of programming languages and frameworks. Experimental PHP and JavaScript implementations exist in this repository and are unreleased. Laravel support remains planned as a dedicated integration package.
+The protocol is intended to be independent of programming languages and frameworks. Experimental PHP, JavaScript, and Laravel implementations exist in this repository and are unreleased.
 
 ## Problem statement
 
@@ -46,14 +46,14 @@ HTTPS remains mandatory. Client-side encryption is not a substitute for transpor
 
 ## Main features
 
-These features describe the experimental design. PHP and JavaScript packages exist in this repository and are unreleased.
+These features describe the experimental design. PHP, JavaScript, and Laravel packages exist in this repository and are unreleased.
 
 - Language-agnostic protocol with versioning and key identification
 - Client-side encryption of selected form fields
 - Backend decryption with a private key that never ships to the browser
 - PHP core that can run independently of Laravel
 - JavaScript SDK that can run independently of frontend frameworks
-- Laravel integration package
+- Laravel integration package that uses the PHP core
 - Interoperability tests across implementations
 - No required external SaaS service
 
@@ -80,11 +80,11 @@ Payment card data needs extra care. If the application backend holds the private
 
 ## Current project status
 
-The repository currently contains protocol drafts, architecture decision records, and experimental PHP and JavaScript packages.
+The repository currently contains protocol drafts, architecture decision records, and experimental PHP, JavaScript, and Laravel packages.
 
 - Experimental protocol version `"1"` uses `crypto_box_seal`. Envelope and validation rules are recorded experimental decisions. Those records are not independently reviewed and are not a frozen production protocol.
 - Version `"1"` does not claim replay safety, origin binding, or production readiness. `multipart/form-data` is deferred.
-- Experimental PHP and JavaScript implementations exist in this repository. Laravel is not implemented.
+- Experimental PHP, JavaScript, and Laravel implementations exist in this repository.
 - No package has been published.
 - No independent security review has been completed.
 - PHP 8.3 remains the backend baseline.
@@ -102,13 +102,13 @@ Read the specification before proposing implementation work:
 - [specification/OPEN-QUESTIONS.md](specification/OPEN-QUESTIONS.md)
 - [specification/adr/](specification/adr/)
 
-## Planned implementations
+## Implementations
 
 | Component | Identifier | Location | Status |
 | --- | --- | --- | --- |
 | PHP core | `secure-fields/php` | [packages/php](packages/php) | Experimental, not released |
 | JavaScript SDK | `@secure-fields/javascript` | [packages/javascript](packages/javascript) | Experimental, not released |
-| Laravel integration | `secure-fields/laravel` | [packages/laravel](packages/laravel) | Planned, not released |
+| Laravel integration | `secure-fields/laravel` | [packages/laravel](packages/laravel) | Experimental, not released |
 
 The PHP namespace is `SecureFields\`. These package identifiers are repository names. They are not claims that the names are registered or published.
 
@@ -144,6 +144,16 @@ Experimental PHP API:
 
 ```php
 $decrypted = $decryptor->decrypt($payload, 'account_number', 'checkout.account');
+```
+
+Experimental Laravel API:
+
+```php
+use SecureFields\Laravel\Facades\SecureFields;
+
+SecureFields::decryptAndReplace($request, [
+    'account_number' => 'checkout.account',
+]);
 ```
 
 These APIs are experimental. They do not provide replay safety, origin binding, PCI DSS compliance, or production readiness.

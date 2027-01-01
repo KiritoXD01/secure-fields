@@ -4,7 +4,7 @@ Static landing and documentation pages for the Secure Fields project. No build s
 
 ## Contents
 
-- `index.html` — project overview, problem statement, how it works, experimental PHP/JS packages, Laravel still planned, security limits, status
+- `index.html` — project overview, problem statement, how it works, experimental PHP/JS/Laravel packages, security limits, status
 - `docs.html` — structured documentation with experimental package APIs and links to repository Markdown sources on GitHub
 - `css/site.css` — shared styles
 - `js/i18n.js` — Spanish/English language switch (default: Spanish)
@@ -34,6 +34,6 @@ Production deploys run on pushes to `master` that touch `website/` or the Pages 
 
 ## Accuracy
 
-The site reflects the experimental, not-audited status of the project. PHP and JavaScript implementations exist in the repository and are unreleased. Laravel is not implemented. Do not treat experimental API examples as production-ready, and do not invent published Composer or npm install commands.
+The site reflects the experimental, not-audited status of the project. PHP, JavaScript, and Laravel implementations exist in the repository and are unreleased. Do not treat experimental API examples as production-ready, and do not invent published Composer or npm install commands.
 
 The published Pages site is static. The runnable decrypting example is [`examples/client-server/`](../examples/client-server/) and must be started locally.

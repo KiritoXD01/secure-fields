@@ -35,17 +35,17 @@
     <header class="hero">
       <div data-lang="es">
         <h1>Documentación</h1>
-        <p class="lead">Resumen fiel del repositorio. PHP y JavaScript tienen implementaciones experimentales; no hay paquetes publicados.</p>
+        <p class="lead">Resumen fiel del repositorio. PHP, JavaScript y Laravel tienen implementaciones experimentales; no hay paquetes publicados.</p>
       </div>
       <div data-lang="en" hidden>
         <h1>Documentation</h1>
-        <p class="lead">Faithful summary of the repository. PHP and JavaScript have experimental implementations; no packages are published.</p>
+        <p class="lead">Faithful summary of the repository. PHP, JavaScript, and Laravel have experimental implementations; no packages are published.</p>
       </div>
       <div class="banner" data-lang="es" role="note">
-        <strong>Experimental / no auditado.</strong> Hay código experimental de PHP y JavaScript en el repositorio. No hay paquetes publicados en Composer ni npm. No uses esto para proteger datos de producción.
+        <strong>Experimental / no auditado.</strong> Hay código experimental de PHP, JavaScript y Laravel en el repositorio. No hay paquetes publicados en Composer ni npm. No uses esto para proteger datos de producción.
       </div>
       <div class="banner" data-lang="en" hidden role="note">
-        <strong>Experimental / not audited.</strong> Experimental PHP and JavaScript code exists in the repository. No Composer or npm packages are published. Do not use this to protect production data.
+        <strong>Experimental / not audited.</strong> Experimental PHP, JavaScript, and Laravel code exists in the repository. No Composer or npm packages are published. Do not use this to protect production data.
       </div>
       <p><a href="index.html" data-lang="es">← Volver al inicio</a><a href="index.html" data-lang="en" hidden>← Back to home</a></p>
     </header>
@@ -54,16 +54,18 @@
       <h2 id="gs-heading" data-lang="es">Primeros pasos</h2>
       <h2 data-lang="en" hidden>Getting started</h2>
       <div data-lang="es">
-        <p>El repositorio contiene especificación, el núcleo PHP experimental y el SDK JavaScript experimental. Laravel <strong>no está implementado</strong>. Nada de esto está publicado ni auditado.</p>
+        <p>El repositorio contiene especificación, el núcleo PHP experimental, el SDK JavaScript experimental y la integración Laravel experimental. Nada de esto está publicado ni auditado.</p>
         <p>Línea base (según <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>): PHP 8.3+ con Sodium, Composer, Node.js LTS y npm. Instalación local desde el clon:</p>
         <pre>composer install --working-dir=packages/php
+composer install --working-dir=packages/laravel
 npm ci --prefix packages/javascript</pre>
         <p>Consulta los README de cada paquete para las API experimentales. No copies claves privadas a Git, logs ni al navegador.</p>
       </div>
       <div data-lang="en" hidden>
-        <p>The repository contains the specification, the experimental PHP core, and the experimental JavaScript SDK. Laravel is <strong>not implemented</strong>. None of this is published or audited.</p>
+        <p>The repository contains the specification, the experimental PHP core, the experimental JavaScript SDK, and the experimental Laravel integration. None of this is published or audited.</p>
         <p>Baseline per <a href="https://github.com/KiritoXD01/secure-fields/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>: PHP 8.3+ with Sodium, Composer, Node.js LTS, and npm. Local install from a clone:</p>
         <pre>composer install --working-dir=packages/php
+composer install --working-dir=packages/laravel
 npm ci --prefix packages/javascript</pre>
         <p>See each package README for the experimental APIs. Do not copy private keys into Git, logs, or the browser.</p>
       </div>
@@ -199,8 +201,8 @@ npm ci --prefix packages/javascript</pre>
               <td data-label-es="Componente" data-label-en="Component">Laravel</td>
               <td data-label-es="ID" data-label-en="ID"><code>secure-fields/laravel</code></td>
               <td data-label-es="Estado" data-label-en="Status">
-                <span data-lang="es">Planificado; depende del núcleo PHP — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/laravel/README.md">README</a></span>
-                <span data-lang="en" hidden>Planned; depends on PHP core — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/laravel/README.md">README</a></span>
+                <span data-lang="es">Experimental, no publicado — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/laravel/README.md">README</a></span>
+                <span data-lang="en" hidden>Experimental, unreleased — <a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/laravel/README.md">README</a></span>
               </td>
             </tr>
           </tbody>
@@ -218,7 +220,12 @@ attachFormEncryption(document.querySelector('#checkout-form'), {
 });
 
 // PHP (experimental, unreleased)
-$decrypted = $decryptor->decrypt($payload, 'account_number', 'checkout.account');</pre>
+$decrypted = $decryptor->decrypt($payload, 'account_number', 'checkout.account');
+
+// Laravel (experimental, unreleased)
+SecureFields::decryptAndReplace($request, [
+    'account_number' => 'checkout.account',
+]);</pre>
       <p data-lang="es">HTML experimental: <code>&lt;input name="account_number" data-secure-field&gt;</code>. <code>attachFormEncryption</code> inserta un control visible para escribir y deja el campo con <code>name</code> como control enviado. Tras salir del campo, y antes del envío, leer el valor del campo nombrado debe devolver el texto cifrado de Secure Fields, no el texto plano original. El control visible sigue mostrando lo escrito para poder corregirlo. Si el cifrado falla, no se envía el texto plano. Esto es solo defensa en profundidad: no protege contra XSS, JavaScript malicioso, extensiones comprometidas, un usuario que inspeccione su propio navegador ni un backend comprometido. HTTPS sigue siendo obligatorio. La clave privada no va al navegador. El descifrado Node vive en <code>@secure-fields/javascript/server</code>.</p>
       <p data-lang="en" hidden>Experimental HTML: <code>&lt;input name="account_number" data-secure-field&gt;</code>. <code>attachFormEncryption</code> inserts a visible entry control and keeps the named field as the submitted control. After blur, and before submit, reading the named field's value should yield the Secure Fields ciphertext rather than the original plaintext. The visible entry control still holds the typed value so it can be corrected. If encryption fails, plaintext is not submitted. This is defense in depth only: it does not protect against XSS, malicious JavaScript, compromised extensions, a user inspecting their own browser, or a compromised backend. HTTPS remains mandatory. The private key does not ship to the browser. Node decryption lives on <code>@secure-fields/javascript/server</code>.</p>
     </section>
@@ -267,8 +274,8 @@ $decrypted = $decryptor->decrypt($payload, 'account_number', 'checkout.account')
             <tr>
               <td data-label-es="Versión" data-label-en="Version">0.4.0</td>
               <td data-label-es="Alcance" data-label-en="Scope">
-                <span data-lang="es">Integración Laravel sobre el núcleo PHP — no implementada</span>
-                <span data-lang="en" hidden>Laravel integration on PHP core — not implemented</span>
+                <span data-lang="es">Integración Laravel sobre el núcleo PHP — implementación experimental, no publicada</span>
+                <span data-lang="en" hidden>Laravel integration on PHP core — experimental implementation, unreleased</span>
               </td>
             </tr>
             <tr>
@@ -303,6 +310,7 @@ $decrypted = $decryptor->decrypt($payload, 'account_number', 'checkout.account')
         <li><a href="https://github.com/KiritoXD01/secure-fields/tree/master/specification/adr">specification/adr/</a></li>
         <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/php/README.md">packages/php/README.md</a></li>
         <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/javascript/README.md">packages/javascript/README.md</a></li>
+        <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/packages/laravel/README.md">packages/laravel/README.md</a></li>
         <li><a href="https://github.com/KiritoXD01/secure-fields/blob/master/tests/interoperability/README.md">tests/interoperability/README.md</a></li>
       </ul>
     </section>
@@ -312,19 +320,19 @@ $decrypted = $decryptor->decrypt($payload, 'account_number', 'checkout.account')
       <h2 data-lang="en" hidden>Coming later</h2>
       <div class="placeholder" data-lang="es">
         <strong>Guías de implementación y ejemplos</strong>
-        Hay un ejemplo local cliente-servidor en <code>examples/client-server/</code>. Debe ejecutarse en la máquina local: GitHub Pages es estático y no puede descifrar. Los ejemplos de un solo lenguaje en <code>examples/vanilla-js</code> y <code>examples/vanilla-php</code> siguen planificados. Laravel no está implementado. Las API experimentales están en los README de los paquetes. Publicación en Composer/npm aún no existe.
+        Hay un ejemplo local cliente-servidor en <code>examples/client-server/</code>. Debe ejecutarse en la máquina local: GitHub Pages es estático y no puede descifrar. Los ejemplos de un solo lenguaje en <code>examples/vanilla-js</code> y <code>examples/vanilla-php</code> siguen planificados. La integración Laravel experimental está en <code>packages/laravel</code>; aún no hay una aplicación de ejemplo completa. Las API experimentales están en los README de los paquetes. Publicación en Composer/npm aún no existe.
       </div>
       <div class="placeholder" data-lang="en" hidden>
         <strong>Implementation guides and examples</strong>
-        A local client-server example lives in <code>examples/client-server/</code>. Run it on your machine: GitHub Pages is static and cannot decrypt. The single-language samples in <code>examples/vanilla-js</code> and <code>examples/vanilla-php</code> remain planned. Laravel is not implemented. Experimental APIs are documented in the package READMEs. Composer/npm publication does not exist yet.
+        A local client-server example lives in <code>examples/client-server/</code>. Run it on your machine: GitHub Pages is static and cannot decrypt. The single-language samples in <code>examples/vanilla-js</code> and <code>examples/vanilla-php</code> remain planned. Experimental Laravel integration lives in <code>packages/laravel</code>; a full sample application is not present yet. Experimental APIs are documented in the package READMEs. Composer/npm publication does not exist yet.
       </div>
       <div class="placeholder" data-lang="es">
         <strong>Integración Laravel</strong>
-        Documentación de proveedor de servicios, configuración y facade cuando exista <code>secure-fields/laravel</code>.
+        Implementación experimental no publicada en <code>packages/laravel</code>: proveedor de servicios, configuración, facade e integración de peticiones sobre el núcleo PHP. <code>multipart/form-data</code> sigue aplazado.
       </div>
       <div class="placeholder" data-lang="en" hidden>
         <strong>Laravel integration</strong>
-        Service provider, configuration, and facade documentation when <code>secure-fields/laravel</code> exists.
+        Unreleased experimental implementation in <code>packages/laravel</code>: service provider, configuration, facade, and request integration on the PHP core. <code>multipart/form-data</code> remains deferred.
       </div>
       <div class="placeholder" data-lang="es">
         <strong>Pruebas de interoperabilidad</strong>

@@ -41,9 +41,9 @@ The JavaScript SDK works independently of frontend frameworks. Package identifie
 - Facade
 - Request integration
 
-Status: not implemented.
+Status: experimental implementation exists in [`packages/laravel`](packages/laravel). The package is unreleased.
 
-Package identifier: `secure-fields/laravel`. This package must depend on the PHP core rather than reimplementing cryptography. `multipart/form-data` remains deferred.
+Package identifier: `secure-fields/laravel`. This package depends on the PHP core rather than reimplementing cryptography. `multipart/form-data` remains deferred.
 
 ## 1.0.0 — Stable Release
 
