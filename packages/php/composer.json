@@ -1,6 +1,7 @@
 {
     "name": "secure-fields/php",
     "description": "Experimental Secure Fields PHP core. Not security-audited and not production-ready.",
+    "version": "0.2.0",
     "type": "library",
     "license": "MIT",
     "require": {

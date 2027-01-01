@@ -62,12 +62,12 @@
       <h2 id="what-heading-en" data-lang="en" hidden>What it is</h2>
       <div data-lang="es">
         <p>Secure Fields permite que valores seleccionados de un formulario se cifren en el navegador con la clave pública del backend. La clave privada permanece solo en infraestructura de backend de confianza. Tras descifrar, la aplicación valida los valores como entrada no confiable.</p>
-        <p>El protocolo está pensado para ser independiente de lenguajes y frameworks. El núcleo PHP y el SDK JavaScript existen como implementaciones <strong>experimentales</strong> en este repositorio. Laravel sigue planificado como paquete de integración.</p>
+        <p>El protocolo está pensado para ser independiente de lenguajes y frameworks. El núcleo PHP, el SDK JavaScript y la integración Laravel existen como implementaciones <strong>experimentales</strong> en este repositorio.</p>
         <p>Licencia: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/LICENSE">MIT</a>.</p>
       </div>
       <div data-lang="en" hidden>
         <p>Secure Fields lets selected form values be encrypted in the browser with a backend public key. The matching private key stays on trusted backend infrastructure. The backend decrypts received values and applies normal application validation.</p>
-        <p>The protocol is intended to stay independent of languages and frameworks. The PHP core and JavaScript SDK exist as <strong>experimental</strong> implementations in this repository. Laravel remains planned as a dedicated integration package.</p>
+        <p>The protocol is intended to stay independent of languages and frameworks. The PHP core, JavaScript SDK, and Laravel integration exist as <strong>experimental</strong> implementations in this repository.</p>
         <p>License: <a href="https://github.com/KiritoXD01/secure-fields/blob/master/LICENSE">MIT</a>.</p>
       </div>
     </section>
@@ -131,10 +131,10 @@
           <p data-lang="en" hidden>Experimental JavaScript SDK: encrypts in the browser; can decrypt in Node. Unreleased.</p>
         </article>
         <article class="card">
-          <p class="status">planned / not released</p>
+          <p class="status">experimental / not released</p>
           <h3>secure-fields/laravel</h3>
-          <p data-lang="es">Integración Laravel sobre el núcleo PHP. Sin implementación hoy.</p>
-          <p data-lang="en" hidden>Laravel integration on the PHP core. Not implemented yet.</p>
+          <p data-lang="es">Integración Laravel sobre el núcleo PHP. No publicada. No apta para producción.</p>
+          <p data-lang="en" hidden>Laravel integration on the PHP core. Unreleased. Not production-ready.</p>
         </article>
       </div>
       <p data-lang="es">No hay paquetes publicados en Composer o npm. El desarrollo local usa los directorios del repositorio. Los identificadores son nombres del repositorio, no una afirmación de registro o publicación.</p>
@@ -175,20 +175,20 @@
       <h2 id="status-heading-en" data-lang="en" hidden>Current status</h2>
       <div data-lang="es">
         <ul>
-          <li>Borradores de protocolo, ADRs e implementaciones experimentales de PHP y JavaScript.</li>
-          <li>Laravel no está implementado. Hay pruebas experimentales de interoperabilidad PHP/JS.</li>
+          <li>Borradores de protocolo, ADRs e implementaciones experimentales de PHP, JavaScript y Laravel.</li>
+          <li>Laravel usa el núcleo PHP. Hay pruebas experimentales de interoperabilidad PHP/JS.</li>
           <li>Sin paquete publicado ni revisión de seguridad independiente. La versión <code>"1"</code> no afirma seguridad frente a replay, enlace de origen ni preparación para producción.</li>
         </ul>
-        <p>Ruta prevista (sin fechas comprometidas): 0.1.0 fundamentos del protocolo (en progreso) → 0.2.0 núcleo PHP (implementación experimental, no publicada) → 0.3.0 SDK JS (implementación experimental, no publicada) → 0.4.0 Laravel (no implementado) → 1.0.0 estable con interoperabilidad publicada, documentación y auditoría.</p>
+        <p>Ruta prevista (sin fechas comprometidas): 0.1.0 fundamentos del protocolo (en progreso) → 0.2.0 núcleo PHP (implementación experimental, no publicada) → 0.3.0 SDK JS (implementación experimental, no publicada) → 0.4.0 Laravel (implementación experimental, no publicada) → 1.0.0 estable con interoperabilidad publicada, documentación y auditoría.</p>
         <p><a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Documentación del sitio</a></p>
       </div>
       <div data-lang="en" hidden>
         <ul>
-          <li>Protocol drafts, ADRs, and experimental PHP and JavaScript implementations.</li>
-          <li>Laravel is not implemented. Experimental PHP/JS interoperability tests exist.</li>
+          <li>Protocol drafts, ADRs, and experimental PHP, JavaScript, and Laravel implementations.</li>
+          <li>Laravel uses the PHP core. Experimental PHP/JS interoperability tests exist.</li>
           <li>No published package or independent security review. Version <code>"1"</code> does not claim replay safety, origin binding, or production readiness.</li>
         </ul>
-        <p>Planned stages (no committed dates): 0.1.0 protocol foundation (in progress) → 0.2.0 PHP core (experimental, unreleased) → 0.3.0 JS SDK (experimental, unreleased) → 0.4.0 Laravel (not implemented) → 1.0.0 stable with published interoperability, documentation, and security review.</p>
+        <p>Planned stages (no committed dates): 0.1.0 protocol foundation (in progress) → 0.2.0 PHP core (experimental, unreleased) → 0.3.0 JS SDK (experimental, unreleased) → 0.4.0 Laravel (experimental, unreleased) → 1.0.0 stable with published interoperability, documentation, and security review.</p>
         <p><a href="https://github.com/KiritoXD01/secure-fields/blob/master/ROADMAP.md">ROADMAP.md</a> · <a href="docs.html">Site documentation</a></p>
       </div>
     </section>
